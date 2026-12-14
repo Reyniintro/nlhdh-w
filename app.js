@@ -9,10 +9,12 @@
     exam1: "nlhdh_v4_exam1",
     exam2: "nlhdh_v4_exam2",
     exam3: "nlhdh_v6_exam3",
+    exam4: "nlhdh_v8_exam4",
     studyExam1: "nlhdh_v4_study_exam1",
     studyMoodle: "nlhdh_v4_study_moodle",
     studySlides: "nlhdh_v4_study_slides",
     studyPdf: "nlhdh_v6_study_pdf",
+    studyAi: "nlhdh_v9_study_ai",
   };
 
   const OPTIONS = ["A", "B", "C", "D"];
@@ -51,12 +53,45 @@
     "Hệ thống File": 7,
   };
 
+  const EXAM4_QUOTA_FINAL = {
+    "Đầu Ch2 (Tiến trình & CPU)": 4,
+    "Đồng bộ hóa": 8,
+    "Quản lý bộ nhớ": 10,
+    "Vào/Ra & Đĩa": 10,
+    "Hệ thống File": 8,
+  };
+  // [genCount, aiCount, pdfCount] theo đúng tỷ trọng {4, 8, 10, 10, 8} = 40 câu
+  const EXAM4_SPLITS = {
+    hybrid: {
+      "Đầu Ch2 (Tiến trình & CPU)": [2, 2, 0],
+      "Đồng bộ hóa": [4, 4, 0],
+      "Quản lý bộ nhớ": [5, 5, 0],
+      "Vào/Ra & Đĩa": [5, 5, 0],
+      "Hệ thống File": [4, 4, 0],
+    },
+    calc: {
+      "Đầu Ch2 (Tiến trình & CPU)": [4, 0, 0],
+      "Đồng bộ hóa": [8, 0, 0],
+      "Quản lý bộ nhớ": [10, 0, 0],
+      "Vào/Ra & Đĩa": [10, 0, 0],
+      "Hệ thống File": [8, 0, 0],
+    },
+    all: {
+      "Đầu Ch2 (Tiến trình & CPU)": [1, 1, 2],
+      "Đồng bộ hóa": [3, 2, 3],
+      "Quản lý bộ nhớ": [3, 3, 4],
+      "Vào/Ra & Đĩa": [3, 3, 4],
+      "Hệ thống File": [3, 2, 3],
+    },
+  };
+
   const URLS = {
     exam1Manifest: "./assets/manifest.json",
     exam1Answers: "./assets/answers.json",
     exam2Moodle: "./assets/exam_moodle.json",
     studySlides: "./assets/study_slides.json",
     pdfBank: "./assets/pdf_bank.json",
+    aiBank: "./assets/ai_bank.json",
   };
 
   // ===== DOM REFS =====
@@ -65,7 +100,10 @@
     badgeLandingExam1: document.getElementById("badgeLandingExam1"),
     badgeLandingExam2: document.getElementById("badgeLandingExam2"),
     badgeLandingExam3: document.getElementById("badgeLandingExam3"),
+    badgeLandingExam4: document.getElementById("badgeLandingExam4"),
+    subLandingExam4: document.getElementById("subLandingExam4"),
     badgeLandingPdf: document.getElementById("badgeLandingPdf"),
+    badgeLandingAi: document.getElementById("badgeLandingAi"),
 
     appTopbar: document.getElementById("appTopbar"),
     btnGoHome: document.getElementById("btnGoHome"),
@@ -77,6 +115,7 @@
     btnSelectExam1: document.getElementById("btnSelectExam1"),
     btnSelectExam2: document.getElementById("btnSelectExam2"),
     btnSelectExam3: document.getElementById("btnSelectExam3"),
+    btnSelectExam4: document.getElementById("btnSelectExam4"),
     imgViewSwitch: document.getElementById("imgViewSwitch"),
     btnModeScroll: document.getElementById("btnModeScroll"),
     btnModeSingle: document.getElementById("btnModeSingle"),
@@ -85,7 +124,9 @@
     btnSelectStudyMoodle: document.getElementById("btnSelectStudyMoodle"),
     btnSelectStudySlides: document.getElementById("btnSelectStudySlides"),
     btnSelectStudyPdf: document.getElementById("btnSelectStudyPdf"),
+    btnSelectStudyAi: document.getElementById("btnSelectStudyAi"),
     tabCountPdf: document.getElementById("tabCountPdf"),
+    tabCountAi: document.getElementById("tabCountAi"),
     studyViewSwitch: document.getElementById("studyViewSwitch"),
     btnStudyViewList: document.getElementById("btnStudyViewList"),
     btnStudyViewCard: document.getElementById("btnStudyViewCard"),
@@ -104,6 +145,14 @@
     btnRegenerateExam3: document.getElementById("btnRegenerateExam3"),
     exam3Notice: document.getElementById("exam3Notice"),
     exam3QuestionList: document.getElementById("exam3QuestionList"),
+    exam4Pane: document.getElementById("exam4Pane"),
+    exam4Toolbar: document.getElementById("exam4Toolbar"),
+    btnExam4ModeHybrid: document.getElementById("btnExam4ModeHybrid"),
+    btnExam4ModeCalc: document.getElementById("btnExam4ModeCalc"),
+    btnExam4ModeAll: document.getElementById("btnExam4ModeAll"),
+    btnRegenerateExam4: document.getElementById("btnRegenerateExam4"),
+    exam4QuotaBar: document.getElementById("exam4QuotaBar"),
+    exam4QuestionList: document.getElementById("exam4QuestionList"),
 
     singleToolbar: document.getElementById("singleToolbar"),
     btnPrevImg: document.getElementById("btnPrevImg"),
@@ -186,6 +235,13 @@
     studyStatCorrect: document.getElementById("studyStatCorrect"),
     studyStatWrong: document.getElementById("studyStatWrong"),
     studyStatPending: document.getElementById("studyStatPending"),
+    aiStudyControls: document.getElementById("aiStudyControls"),
+    btnAiSubTheory: document.getElementById("btnAiSubTheory"),
+    btnAiSubCalc: document.getElementById("btnAiSubCalc"),
+    aiCalcBar: document.getElementById("aiCalcBar"),
+    aiCalcChapterSelect: document.getElementById("aiCalcChapterSelect"),
+    aiCalcCountSelect: document.getElementById("aiCalcCountSelect"),
+    btnAiCalcGenerate: document.getElementById("btnAiCalcGenerate"),
     pdfControlsBox: document.getElementById("pdfControlsBox"),
     pdfSearchInput: document.getElementById("pdfSearchInput"),
     pdfMatchCount: document.getElementById("pdfMatchCount"),
@@ -243,6 +299,9 @@
     pdfBank: [],
     pdfLoaded: false,
     pdfError: null,
+    aiBank: [],
+    aiLoaded: false,
+    aiError: null,
   };
 
   // ===== RUNTIME ROUTER STATE =====
@@ -316,6 +375,10 @@
       base.inScopeOnly = true;
       base.questionIds = []; // lưu cố định danh sách ID để F5 không đổi đề
     }
+    if (examId === "exam4") {
+      base.exam4Mode = "hybrid"; // "hybrid" | "calc" | "all"
+      base.questions = []; // lưu toàn bộ 40 câu đã sinh để F5 không đổi đề
+    }
     return base;
   }
 
@@ -338,6 +401,15 @@
       base.chapterFilter = "all";
       base.searchQuery = "";
       base.page = 1;
+    }
+    if (deckId === "ai") {
+      base.subMode = "theory"; // "theory" | "calc"
+      base.calcChapter = "all";
+      base.calcCount = 10;
+      base.calcQuestions = [];
+      base.calcSelected = {};
+      base.calcChecked = {};
+      base.calcRevealed = {};
     }
     return base;
   }
@@ -368,6 +440,15 @@
       if ("questionIds" in merged && !Array.isArray(parsed.questionIds)) {
         merged.questionIds = [];
       }
+      if ("questions" in merged && !Array.isArray(parsed.questions)) {
+        merged.questions = [];
+      }
+      if ("calcQuestions" in merged && !Array.isArray(parsed.calcQuestions)) {
+        merged.calcQuestions = [];
+      }
+      if ("calcSelected" in merged) merged.calcSelected = sanitizeAnswersMap(parsed.calcSelected);
+      if ("calcChecked" in merged) merged.calcChecked = parsed.calcChecked && typeof parsed.calcChecked === "object" ? parsed.calcChecked : {};
+      if ("calcRevealed" in merged) merged.calcRevealed = parsed.calcRevealed && typeof parsed.calcRevealed === "object" ? parsed.calcRevealed : {};
       return merged;
     } catch {
       return fallback;
@@ -390,12 +471,14 @@
       exam1: readStore(STORE_KEYS.exam1, () => createDefaultExamState("exam1")),
       exam2: readStore(STORE_KEYS.exam2, () => createDefaultExamState("exam2")),
       exam3: readStore(STORE_KEYS.exam3, () => createDefaultExamState("exam3")),
+      exam4: readStore(STORE_KEYS.exam4, () => createDefaultExamState("exam4")),
     },
     study: {
       exam1: readStore(STORE_KEYS.studyExam1, () => createDefaultStudyState("exam1")),
       moodle: readStore(STORE_KEYS.studyMoodle, () => createDefaultStudyState("moodle")),
       slides: readStore(STORE_KEYS.studySlides, () => createDefaultStudyState("slides")),
       pdf: readStore(STORE_KEYS.studyPdf, () => createDefaultStudyState("pdf")),
+      ai: readStore(STORE_KEYS.studyAi, () => createDefaultStudyState("ai")),
     },
   };
 
@@ -416,6 +499,7 @@
       moodle: STORE_KEYS.studyMoodle,
       slides: STORE_KEYS.studySlides,
       pdf: STORE_KEYS.studyPdf,
+      ai: STORE_KEYS.studyAi,
     };
     writeStore(map[deckId], stores.study[deckId]);
   }
@@ -666,6 +750,133 @@
     showToast(`Đã tạo đề Random mới (${pickedQs.length} câu · Đồng hồ chờ 45:00)!`);
   }
 
+  // ===== EXAM 4 AI HYBRID GENERATION (LOCKED QUOTAS {4, 8, 10, 10, 8} = 40) =====
+  function cloneQuestionWithBadge(q, originBadge) {
+    return {
+      ...q,
+      options: { ...q.options },
+      correct: normalizeOptionList(q.correct),
+      multi: normalizeOptionList(q.correct).length > 1,
+      originBadge,
+    };
+  }
+
+  function buildExam4Questions(mode) {
+    const validMode = EXAM4_SPLITS[mode] ? mode : "hybrid";
+    const splitSpec = EXAM4_SPLITS[validMode];
+    const genApi = window.NLHDHGenerator;
+    const result = [];
+
+    for (const [chapter, totalQuota] of Object.entries(EXAM4_QUOTA_FINAL)) {
+      const [wantGen, wantAi, wantPdf] = splitSpec[chapter] || [totalQuota, 0, 0];
+      const chapterPicked = [];
+
+      // 1. Lấy từ AI Bank (nếu có)
+      const aiPool = fisherYates(cache.aiBank.filter((q) => q.chapter === chapter));
+      const takeAi = Math.min(wantAi, aiPool.length);
+      for (let i = 0; i < takeAi; i++) {
+        chapterPicked.push(cloneQuestionWithBadge(aiPool[i], "AI Lý thuyết"));
+      }
+      const aiRest = aiPool.slice(takeAi);
+
+      // 2. Lấy từ PDF Bank (chỉ ở chế độ Siêu Trộn)
+      const pdfPool = fisherYates(cache.pdfBank.filter((q) => q.chapter === chapter));
+      const takePdf = Math.min(wantPdf, pdfPool.length);
+      for (let i = 0; i < takePdf; i++) {
+        chapterPicked.push(cloneQuestionWithBadge(pdfPool[i], "Ngân hàng PDF"));
+      }
+      const pdfRest = pdfPool.slice(takePdf);
+
+      // 3. Lấy từ Generator (tính toán & mô phỏng)
+      let needGen = wantGen;
+      const missingAfterPools = totalQuota - chapterPicked.length - needGen;
+      if (missingAfterPools > 0) {
+        // Bù trước từ aiRest hoặc pdfRest cùng chương nếu ở chế độ all/hybrid
+        let stillNeed = missingAfterPools;
+        if (validMode !== "calc" && aiRest.length > 0) {
+          const extraAi = Math.min(stillNeed, aiRest.length);
+          for (let i = 0; i < extraAi; i++) {
+            chapterPicked.push(cloneQuestionWithBadge(aiRest[i], "AI Lý thuyết"));
+          }
+          stillNeed -= extraAi;
+        }
+        if (validMode === "all" && stillNeed > 0 && pdfRest.length > 0) {
+          const extraPdf = Math.min(stillNeed, pdfRest.length);
+          for (let i = 0; i < extraPdf; i++) {
+            chapterPicked.push(cloneQuestionWithBadge(pdfRest[i], "Ngân hàng PDF"));
+          }
+          stillNeed -= extraPdf;
+        }
+        needGen += stillNeed;
+      }
+
+      if (needGen > 0 && genApi && typeof genApi.generateForChapter === "function") {
+        const genItems = genApi.generateForChapter(chapter, needGen);
+        genItems.forEach((g) => chapterPicked.push(cloneQuestionWithBadge(g, "Sinh tự động")));
+      }
+
+      result.push(...chapterPicked.slice(0, totalQuota));
+    }
+
+    const shuffled = fisherYates(result);
+    shuffled.forEach((q, idx) => {
+      q.id = idx + 1;
+    });
+    return shuffled;
+  }
+
+  function getExam4Questions() {
+    const ex4 = stores.exams.exam4;
+    return Array.isArray(ex4.questions) ? ex4.questions : [];
+  }
+
+  function ensureExam4Generated() {
+    const ex4 = stores.exams.exam4;
+    if (Array.isArray(ex4.questions) && ex4.questions.length === EXAM3_TARGET_COUNT) {
+      return;
+    }
+    ex4.questions = buildExam4Questions(ex4.exam4Mode || "hybrid");
+    ex4.multiMode = {};
+    ex4.questions.forEach((q, idx) => {
+      if (q.multi) ex4.multiMode[String(idx + 1)] = true;
+    });
+    ex4.multiDefaultsApplied = true;
+    saveExam("exam4");
+  }
+
+  function regenerateExam4(mode, skipConfirm = false) {
+    const ex4 = stores.exams.exam4;
+    const curTotal = getExam4Questions().length;
+    const answered = countAnswered(ex4.answers, curTotal);
+    if (!skipConfirm && answered > 0) {
+      const ok = window.confirm(
+        `Bạn đã chọn ${answered} câu ở Đề 4 hiện tại. Tạo đề AI mới sẽ xóa bài làm đang dở và đặt lại đồng hồ 45:00. Tiếp tục?`
+      );
+      if (!ok) return;
+    }
+
+    stopTimerLoop();
+    const fresh = createDefaultExamState("exam4");
+    fresh.exam4Mode = EXAM4_SPLITS[mode] ? mode : "hybrid";
+    fresh.questions = buildExam4Questions(fresh.exam4Mode);
+    fresh.questions.forEach((q, idx) => {
+      if (q.multi) fresh.multiMode[String(idx + 1)] = true;
+    });
+    fresh.multiDefaultsApplied = true;
+    stores.exams.exam4 = fresh;
+    saveExam("exam4");
+
+    renderExam4Pane();
+    renderAnswerSheet();
+    const modeName =
+      fresh.exam4Mode === "calc"
+        ? "Thuần Tính toán"
+        : fresh.exam4Mode === "all"
+        ? "Siêu Trộn (All-in-One)"
+        : "Chuẩn AI (50/50)";
+    showToast(`Đã tạo Đề 4 mới — ${modeName} (${fresh.questions.length} câu · Chờ 45:00)!`);
+  }
+
   // ===== ACTIVE EXAM ACCESSORS =====
   function getActiveExamState() {
     return stores.exams[activeExamId];
@@ -674,11 +885,15 @@
   function getActiveExamTotal() {
     if (activeExamId === "exam2" && cache.exam2Questions.length > 0) return cache.exam2Questions.length;
     if (activeExamId === "exam3") return getExam3Questions().length;
+    if (activeExamId === "exam4") return getExam4Questions().length;
     return 30;
   }
 
+  function isGridExam(examId) {
+    return examId === "exam3" || examId === "exam4";
+  }
+
   function getActiveExamItems() {
-    // Trả về danh sách chuẩn hóa 1..N cho chấm điểm
     if (activeExamId === "exam1") {
       if (!cache.exam1Key) return null;
       const list = [];
@@ -712,6 +927,19 @@
     }
     if (activeExamId === "exam3") {
       const qs = getExam3Questions();
+      if (qs.length === 0) return null;
+      return qs.map((q, idx) => ({
+        qNum: idx + 1,
+        correct: q.correct,
+        multi: Boolean(q.multi),
+        inScope: q.inScope !== false,
+        topic: q.chapter || "",
+        chapter: q.chapter || "Khác",
+        explanation: q.explanation || "",
+      }));
+    }
+    if (activeExamId === "exam4") {
+      const qs = getExam4Questions();
       if (qs.length === 0) return null;
       return qs.map((q, idx) => ({
         qNum: idx + 1,
@@ -895,7 +1123,7 @@
     }
 
     el.timerBox.hidden = false;
-    el.fabLabel.textContent = activeExamId === "exam3" ? "Lưới câu" : "Phiếu đáp án";
+    el.fabLabel.textContent = isGridExam(activeExamId) ? "Lưới câu" : "Phiếu đáp án";
     el.fabProgress.textContent = `${countAnswered(ex.answers, total)}/${total}`;
     el.fabTimer.textContent = formatted;
 
@@ -987,7 +1215,7 @@
     if (!ex.submitted || !summary) {
       el.resultSummary.hidden = true;
       el.btnSubmitExam.hidden = false;
-      el.mobileSheetTitle.textContent = activeExamId === "exam3" ? "Lưới câu hỏi" : "Phiếu làm bài";
+      el.mobileSheetTitle.textContent = isGridExam(activeExamId) ? "Lưới câu hỏi" : "Phiếu làm bài";
       el.btnResetAll.textContent = "Xóa làm lại";
       return;
     }
@@ -1004,7 +1232,7 @@
     el.statWrong.textContent = String(summary.wrong);
     el.statUnanswered.textContent = String(summary.unanswered);
 
-    if (activeExamId === "exam3") {
+    if (isGridExam(activeExamId)) {
       el.resultScopeBar.hidden = true;
       el.chapterStatsBox.hidden = false;
       el.btnToggleAllExp.hidden = true;
@@ -1049,7 +1277,7 @@
         { id: "unanswered", label: `Chưa làm (${summary.unanswered})` },
         { id: "correct", label: `Đúng (${summary.correct})` },
       ];
-      if (activeExamId !== "exam3") {
+      if (!isGridExam(activeExamId)) {
         pills.push({ id: "inScope", label: `Trong PV (${summary.inScopeTotal})` });
       }
       if (flaggedCount > 0) {
@@ -1080,9 +1308,9 @@
     el.filterBar.appendChild(frag);
   }
 
-  function renderExam3NavGrid(summary) {
-    const ex = stores.exams.exam3;
-    const total = getExam3Questions().length;
+  function renderGridNavSheet(examId, summary) {
+    const ex = stores.exams[examId];
+    const total = examId === "exam4" ? getExam4Questions().length : getExam3Questions().length;
     const isGraded = Boolean(ex.submitted && summary);
 
     const frag = document.createDocumentFragment();
@@ -1183,18 +1411,18 @@
     renderTimer();
 
     if (isGraded) {
-      el.progressTitle.textContent = activeExamId === "exam3" ? "Lưới kết quả" : "Chi tiết từng câu";
+      el.progressTitle.textContent = isGridExam(activeExamId) ? "Lưới kết quả" : "Chi tiết từng câu";
       el.progressCount.textContent = `Đúng ${summary.correct}/${total}`;
       el.progressFill.style.width = total > 0 ? `${(summary.correct / total) * 100}%` : "0%";
       el.sheetLegend.textContent =
-        activeExamId === "exam3"
+        isGridExam(activeExamId)
           ? "Nhấn vào ô số để cuộn nhanh tới câu hỏi và xem lời giải."
           : "Nhấn nút Đúng / Sai / Bỏ qua ở mỗi câu để xem lời giải chi tiết.";
     } else {
-      el.progressTitle.textContent = activeExamId === "exam3" ? "Lưới câu hỏi" : "Phiếu trả lời";
+      el.progressTitle.textContent = isGridExam(activeExamId) ? "Lưới câu hỏi" : "Phiếu trả lời";
       el.progressCount.textContent = `${answered}/${total}`;
       el.progressFill.style.width = total > 0 ? `${(answered / total) * 100}%` : "0%";
-      if (activeExamId === "exam3") {
+      if (isGridExam(activeExamId)) {
         el.sheetLegend.textContent = "Nhấn ô số 1–40 để nhảy nhanh tới câu hỏi tương ứng.";
       } else if (activeExamId === "exam2") {
         el.sheetLegend.textContent = "Nhấn số câu C01 để nhảy tới câu · Chọn trực tiếp trên đề hoặc phiếu.";
@@ -1203,8 +1431,8 @@
       }
     }
 
-    if (activeExamId === "exam3") {
-      renderExam3NavGrid(summary);
+    if (isGridExam(activeExamId)) {
+      renderGridNavSheet(activeExamId, summary);
       return;
     }
 
@@ -1381,6 +1609,16 @@
       numBadge.textContent = `Câu ${qNum}`;
       badges.appendChild(numBadge);
 
+      if (q.originBadge) {
+        const ob = document.createElement("span");
+        ob.className = "origin-badge";
+        if (q.originBadge === "Sinh tự động") ob.classList.add("origin-gen");
+        else if (q.originBadge === "AI Lý thuyết") ob.classList.add("origin-ai");
+        else ob.classList.add("origin-pdf");
+        ob.textContent = q.originBadge;
+        badges.appendChild(ob);
+      }
+
       if (q.multi) {
         const multiTag = document.createElement("span");
         multiTag.className = "q-multi-tag";
@@ -1534,6 +1772,25 @@
     renderTextExamCards(el.exam3QuestionList, "exam3", qs, "exam3-q");
   }
 
+  function renderExam4Pane() {
+    const ex4 = stores.exams.exam4;
+    const mode = ex4.exam4Mode || "hybrid";
+    el.btnExam4ModeHybrid.classList.toggle("active", mode === "hybrid");
+    el.btnExam4ModeCalc.classList.toggle("active", mode === "calc");
+    el.btnExam4ModeAll.classList.toggle("active", mode === "all");
+
+    const qs = getExam4Questions();
+    const genCnt = qs.filter((q) => q.originBadge === "Sinh tự động").length;
+    const aiCnt = qs.filter((q) => q.originBadge === "AI Lý thuyết").length;
+    const pdfCnt = qs.filter((q) => q.originBadge === "Ngân hàng PDF").length;
+    el.exam4QuotaBar.textContent =
+      `Tỷ trọng chuẩn CK (${qs.length} câu / 45'): Đầu Ch2 (4) · Đồng bộ (8) · Bộ nhớ (10) · Vào/Ra (10) · File (8) | ` +
+      `Nguồn: ${genCnt} Sinh tự động · ${aiCnt} AI Lý thuyết` +
+      (pdfCnt > 0 ? ` · ${pdfCnt} PDF` : "");
+
+    renderTextExamCards(el.exam4QuestionList, "exam4", qs, "exam4-q");
+  }
+
   function isExamQuestionMulti(examId, qNum) {
     const idx = Number(qNum) - 1;
     if (examId === "exam2") {
@@ -1542,6 +1799,10 @@
     }
     if (examId === "exam3") {
       const q = getExam3Questions()[idx];
+      return Boolean(q && q.multi);
+    }
+    if (examId === "exam4") {
+      const q = getExam4Questions()[idx];
       return Boolean(q && q.multi);
     }
     return Boolean(stores.exams.exam1.multiMode[String(qNum)]);
@@ -1574,6 +1835,7 @@
     renderAnswerSheet();
     if (activeExamId === "exam2") renderExam2Pane();
     else if (activeExamId === "exam3") renderExam3Pane();
+    else if (activeExamId === "exam4") renderExam4Pane();
   }
 
   function toggleExamFlag(qKey) {
@@ -1585,6 +1847,7 @@
     renderAnswerSheet();
     if (activeExamId === "exam2") renderExam2Pane();
     else if (activeExamId === "exam3") renderExam3Pane();
+    else if (activeExamId === "exam4") renderExam4Pane();
   }
 
   async function submitActiveExam() {
@@ -1622,6 +1885,7 @@
     renderAnswerSheet();
     if (activeExamId === "exam2") renderExam2Pane();
     else if (activeExamId === "exam3") renderExam3Pane();
+    else if (activeExamId === "exam4") renderExam4Pane();
     showToast(`Đã nộp bài! Kết quả: ${summary.correct}/${summary.total} (${summary.scoreTen.toFixed(2)} điểm)`);
   }
 
@@ -1636,7 +1900,6 @@
     closeReviewModal();
 
     if (activeExamId === "exam3") {
-      // Giữ nguyên danh sách câu hỏi hiện tại (chỉ xóa bài làm & đồng hồ), muốn đổi đề có nút Tạo đề Random mới
       const keepIds = ex.questionIds.slice();
       const keepScope = ex.inScopeOnly;
       const fresh = createDefaultExamState("exam3");
@@ -1649,6 +1912,19 @@
       fresh.multiDefaultsApplied = true;
       saveExam("exam3");
       renderExam3Pane();
+    } else if (activeExamId === "exam4") {
+      const keepQs = getExam4Questions();
+      const keepMode = ex.exam4Mode || "hybrid";
+      const fresh = createDefaultExamState("exam4");
+      fresh.exam4Mode = keepMode;
+      fresh.questions = keepQs;
+      keepQs.forEach((q, idx) => {
+        if (q.multi) fresh.multiMode[String(idx + 1)] = true;
+      });
+      fresh.multiDefaultsApplied = true;
+      stores.exams.exam4 = fresh;
+      saveExam("exam4");
+      renderExam4Pane();
     } else {
       const keepView = ex.viewMode;
       const keepIdx = ex.currentImageIndex;
@@ -1922,16 +2198,82 @@
     el.studyExam1AnswerList.appendChild(frag);
   }
 
-  // ===== STUDY MODE 2: TEXT DECKS (SLIDES / MOODLE / PDF BANK) =====
+  // ===== STUDY MODE 2: TEXT DECKS (SLIDES / MOODLE / PDF BANK / AI) =====
+  function isStudyAiCalcMode() {
+    return activeStudyDeck === "ai" && stores.study.ai.subMode === "calc";
+  }
+
+  function generateStudyAiCalcBatch(chapterChoice, countChoice) {
+    const genApi = window.NLHDHGenerator;
+    if (!genApi) return [];
+    const cnt = Number(countChoice) || 10;
+    let items = [];
+    if (chapterChoice === "all") {
+      // Chia đều theo 5 chương
+      const chapters = Object.keys(EXAM4_QUOTA_FINAL);
+      const qMap = {};
+      const base = Math.floor(cnt / chapters.length);
+      let rem = cnt % chapters.length;
+      fisherYates(chapters).forEach((ch) => {
+        qMap[ch] = base + (rem > 0 ? 1 : 0);
+        if (rem > 0) rem--;
+      });
+      items = genApi.generateByChapterQuota(qMap);
+    } else {
+      items = genApi.generateForChapter(chapterChoice, cnt);
+      items.forEach((q, idx) => {
+        q.id = `calc_${idx + 1}`;
+      });
+    }
+    return items.map((q, idx) => ({
+      ...cloneQuestionWithBadge(q, "Sinh tự động"),
+      id: idx + 1,
+    }));
+  }
+
+  function ensureStudyAiCalcReady() {
+    const st = stores.study.ai;
+    if (!Array.isArray(st.calcQuestions) || st.calcQuestions.length === 0) {
+      st.calcQuestions = generateStudyAiCalcBatch(st.calcChapter || "all", st.calcCount || 10);
+      st.calcSelected = {};
+      st.calcChecked = {};
+      st.calcRevealed = {};
+      saveStudy("ai");
+    }
+  }
+
   function getActiveStudyRaw() {
     if (activeStudyDeck === "moodle") return cache.exam2Questions;
     if (activeStudyDeck === "pdf") return cache.pdfBank;
+    if (activeStudyDeck === "ai") {
+      if (isStudyAiCalcMode()) {
+        ensureStudyAiCalcReady();
+        return stores.study.ai.calcQuestions;
+      }
+      return cache.aiBank.map((q) => ({ ...q, originBadge: "AI Lý thuyết" }));
+    }
     return cache.studySlides;
+  }
+
+  function getStudyProgressMaps(st) {
+    if (isStudyAiCalcMode()) {
+      return {
+        selected: st.calcSelected,
+        checked: st.calcChecked,
+        revealed: st.calcRevealed,
+      };
+    }
+    return {
+      selected: st.selected,
+      checked: st.checked,
+      revealed: st.revealed,
+    };
   }
 
   function getOrderedStudyList() {
     const raw = getActiveStudyRaw();
     const st = stores.study[activeStudyDeck];
+    if (isStudyAiCalcMode()) return raw;
     if (!Array.isArray(st.order) || st.order.length !== raw.length) return raw;
     const byId = new Map(raw.map((q) => [q.id, q]));
     const ordered = st.order.map((id) => byId.get(id)).filter(Boolean);
@@ -1939,9 +2281,10 @@
   }
 
   function getStudyItemStatus(q, st) {
+    const maps = getStudyProgressMaps(st);
     const k = String(q.id);
-    if (!st.checked[k]) return "pending";
-    return evaluateAnswer(getSelected(st.selected, q.id), q);
+    if (!maps.checked[k]) return "pending";
+    return evaluateAnswer(getSelected(maps.selected, q.id), q);
   }
 
   function getFilteredStudyList() {
@@ -1962,8 +2305,19 @@
       });
     }
 
+    if (isStudyAiCalcMode()) {
+      return ordered.filter((q) => {
+        const status = getStudyItemStatus(q, st);
+        if (st.statusFilter === "pending" && status !== "pending") return false;
+        if (st.statusFilter === "correct" && status !== "correct") return false;
+        if (st.statusFilter === "wrong" && status !== "wrong") return false;
+        return true;
+      });
+    }
+
     return ordered.filter((q) => {
-      if (st.topicFilter !== "all" && q.topic !== st.topicFilter) return false;
+      const topicOrChapter = q.topic || q.chapter;
+      if (st.topicFilter !== "all" && topicOrChapter !== st.topicFilter) return false;
       const status = getStudyItemStatus(q, st);
       if (st.statusFilter === "pending" && status !== "pending") return false;
       if (st.statusFilter === "correct" && status !== "correct") return false;
@@ -1974,16 +2328,29 @@
 
   function renderStudyTextMode() {
     const isPdf = activeStudyDeck === "pdf";
+    const isAi = activeStudyDeck === "ai";
+    const isAiCalc = isStudyAiCalcMode();
     const raw = getActiveStudyRaw();
     const st = stores.study[activeStudyDeck];
+    const maps = getStudyProgressMaps(st);
 
     el.studyViewSwitch.hidden = isPdf;
     el.btnStudyViewList.classList.toggle("active", studyViewMode === "list");
     el.btnStudyViewCard.classList.toggle("active", studyViewMode === "card");
     el.pdfControlsBox.hidden = !isPdf;
+    el.aiStudyControls.hidden = !isAi;
+    el.aiCalcBar.hidden = !isAiCalc;
     el.standardStudyFilters.hidden = isPdf;
+    el.studyTopicSelect.parentElement.hidden = isAiCalc;
     el.btnStudyRevealPage.hidden = !isPdf;
-    el.btnStudyShuffle.hidden = isPdf;
+    el.btnStudyShuffle.hidden = isPdf || isAiCalc;
+
+    if (isAi) {
+      el.btnAiSubTheory.classList.toggle("active", !isAiCalc);
+      el.btnAiSubCalc.classList.toggle("active", isAiCalc);
+      el.aiCalcChapterSelect.value = st.calcChapter || "all";
+      el.aiCalcCountSelect.value = String(st.calcCount || 10);
+    }
 
     if (activeStudyDeck === "moodle") {
       el.studyDeckTitle.textContent = `Ôn Đề 2: Moodle (${raw.length} câu)`;
@@ -1991,6 +2358,13 @@
     } else if (activeStudyDeck === "pdf") {
       el.studyDeckTitle.textContent = `Ôn Ngân hàng PDF (${raw.length} câu)`;
       el.studyDeckSub.textContent = "Lọc theo chương, tìm kiếm từ khóa realtime, phân trang 20 câu/trang · Hiện/ẩn đáp án từng câu";
+    } else if (isAi) {
+      el.studyDeckTitle.textContent = isAiCalc
+        ? `Luyện sinh câu tính toán tự động (${raw.length} câu)`
+        : `Ôn Kho AI Lý thuyết & Đọc code (${raw.length} câu)`;
+      el.studyDeckSub.textContent = isAiCalc
+        ? "Mỗi lần nhấn Sinh bộ bài mới sẽ tạo đề tính toán hoàn toàn mới kèm lời giải từng bước"
+        : `${raw.length} câu chuyên sâu phân bổ theo 5 chương trọng tâm · Kiểm tra tức thì & hỗ trợ Flashcard`;
     } else {
       el.studyDeckTitle.textContent = `Ôn 22 câu chụp lớp — Slide (${raw.length} câu)`;
       el.studyDeckSub.textContent = "Chọn đáp án để kiểm tra ngay & xem lời giải chi tiết · Hỗ trợ chế độ Flashcard";
@@ -2003,6 +2377,15 @@
       el.studyQuestionList.innerHTML = "";
       el.pdfPaginationTop.hidden = true;
       el.pdfPaginationBottom.hidden = true;
+      el.studyCardToolbar.hidden = true;
+      return;
+    }
+
+    if (isAi && !isAiCalc && cache.aiError) {
+      el.studyLoadingState.hidden = true;
+      el.studyErrorState.hidden = false;
+      el.studyErrorMessage.textContent = `Không tải được kho câu hỏi AI (${cache.aiError}). Bạn vẫn có thể chuyển sang tab Luyện sinh câu tính toán!`;
+      el.studyQuestionList.innerHTML = "";
       el.studyCardToolbar.hidden = true;
       return;
     }
@@ -2022,7 +2405,8 @@
     const topics = [];
     const chCounts = {};
     raw.forEach((q) => {
-      if (q.topic && !topics.includes(q.topic)) topics.push(q.topic);
+      const tName = q.topic || q.chapter;
+      if (tName && !topics.includes(tName)) topics.push(tName);
       if (q.chapter) chCounts[q.chapter] = (chCounts[q.chapter] || 0) + 1;
       const status = getStudyItemStatus(q, st);
       if (status === "correct") correct++;
@@ -2158,9 +2542,9 @@
     const listFrag = document.createDocumentFragment();
     toRender.forEach((q) => {
       const qKey = String(q.id);
-      const selected = getSelected(st.selected, q.id);
-      const isChecked = Boolean(st.checked[qKey]);
-      const isRevealed = Boolean(st.revealed[qKey]) || isChecked;
+      const selected = getSelected(maps.selected, q.id);
+      const isChecked = Boolean(maps.checked[qKey]);
+      const isRevealed = Boolean(maps.revealed[qKey]) || isChecked;
       const status = isChecked ? evaluateAnswer(selected, q) : "pending";
 
       const card = document.createElement("article");
@@ -2178,6 +2562,16 @@
       numBadge.className = "q-card-num";
       numBadge.textContent = `Câu ${q.id}`;
       badges.appendChild(numBadge);
+
+      if (q.originBadge) {
+        const ob = document.createElement("span");
+        ob.className = "origin-badge";
+        if (q.originBadge === "Sinh tự động") ob.classList.add("origin-gen");
+        else if (q.originBadge === "AI Lý thuyết") ob.classList.add("origin-ai");
+        else ob.classList.add("origin-pdf");
+        ob.textContent = q.originBadge;
+        badges.appendChild(ob);
+      }
 
       const labelTopic = q.chapter || q.topic;
       if (labelTopic) {
@@ -2390,6 +2784,28 @@
     }
   }
 
+  async function loadAiBankData() {
+    if (cache.aiLoaded && cache.aiBank.length > 0) return true;
+    try {
+      cache.aiError = null;
+      const res = await fetch(URLS.aiBank, { cache: "no-cache" });
+      if (!res.ok) throw new Error(`ai_bank HTTP ${res.status}`);
+      const data = await res.json();
+      if (!Array.isArray(data) || data.length === 0) throw new Error("ai_bank.json trống");
+      cache.aiBank = data;
+      cache.aiLoaded = true;
+      el.tabCountAi.textContent = `${data.length} + ∞`;
+      el.badgeLandingAi.textContent = `${data.length} + ∞ →`;
+      el.btnAiSubTheory.textContent = `${data.length} câu AI Lý thuyết & Đọc code`;
+      el.subLandingExam4.textContent = `Sinh bài toán mới vô hạn + ${data.length} câu AI Lý thuyết · Giữ chuẩn tỷ trọng CK`;
+      return true;
+    } catch (err) {
+      cache.aiError = err.message;
+      cache.aiLoaded = false;
+      return false;
+    }
+  }
+
   // ===== LANDING BADGES & ROUTER =====
   function updateLandingBadges() {
     const a1 = countAnswered(stores.exams.exam1.answers, 30);
@@ -2413,6 +2829,14 @@
       : a3 > 0
       ? `Đang làm ${a3}/${t3} →`
       : "Random →";
+
+    const t4 = stores.exams.exam4.questions.length || 40;
+    const a4 = countAnswered(stores.exams.exam4.answers, t4);
+    el.badgeLandingExam4.textContent = stores.exams.exam4.submitted
+      ? "Đã nộp →"
+      : a4 > 0
+      ? `Đang làm ${a4}/${t4} →`
+      : "AI Mới →";
   }
 
   function syncUrlHash() {
@@ -2432,11 +2856,11 @@
       return;
     }
     const [mode, target] = raw.split("/");
-    if (mode === "exam" && ["exam1", "exam2", "exam3"].includes(target)) {
+    if (mode === "exam" && ["exam1", "exam2", "exam3", "exam4"].includes(target)) {
       currentView = "app";
       appMode = "exam";
       activeExamId = target;
-    } else if (mode === "study" && ["exam1", "moodle", "slides", "pdf"].includes(target)) {
+    } else if (mode === "study" && ["exam1", "moodle", "slides", "pdf", "ai"].includes(target)) {
       currentView = "app";
       appMode = "study";
       activeStudyDeck = target;
@@ -2479,12 +2903,14 @@
       el.btnSelectExam1.classList.toggle("active", activeExamId === "exam1");
       el.btnSelectExam2.classList.toggle("active", activeExamId === "exam2");
       el.btnSelectExam3.classList.toggle("active", activeExamId === "exam3");
+      el.btnSelectExam4.classList.toggle("active", activeExamId === "exam4");
       el.imgViewSwitch.hidden = activeExamId !== "exam1";
 
       el.examErrorState.hidden = true;
       el.exam1Pane.hidden = true;
       el.exam2Pane.hidden = true;
       el.exam3Pane.hidden = true;
+      el.exam4Pane.hidden = true;
       el.examLoadingState.hidden = false;
 
       try {
@@ -2498,16 +2924,28 @@
           el.examLoadingState.hidden = true;
           el.exam2Pane.hidden = false;
           renderExam2Pane();
-        } else {
+        } else if (activeExamId === "exam3") {
           const ok = await loadPdfBankData();
           el.examLoadingState.hidden = true;
           if (!ok) {
             el.examErrorState.hidden = false;
-            el.examErrorMessage.textContent = `Không tải được Ngân hàng PDF (${cache.pdfError || "lỗi"}). Đề 1 và Đề 2 vẫn hoạt động bình thường.`;
+            el.examErrorMessage.textContent = `Không tải được Ngân hàng PDF (${cache.pdfError || "lỗi"}). Đề 1, Đề 2 và Đề 4 vẫn hoạt động bình thường.`;
           } else {
             ensureExam3Generated();
             el.exam3Pane.hidden = false;
             renderExam3Pane();
+          }
+        } else {
+          // Đề 4: AI Sinh Động (Hybrid)
+          await Promise.all([loadAiBankData(), loadPdfBankData()]);
+          el.examLoadingState.hidden = true;
+          if (!window.NLHDHGenerator) {
+            el.examErrorState.hidden = false;
+            el.examErrorMessage.textContent = "Không tải được module sinh câu hỏi generator.js.";
+          } else {
+            ensureExam4Generated();
+            el.exam4Pane.hidden = false;
+            renderExam4Pane();
           }
         }
       } catch (err) {
@@ -2525,6 +2963,7 @@
     el.btnSelectStudyMoodle.classList.toggle("active", activeStudyDeck === "moodle");
     el.btnSelectStudySlides.classList.toggle("active", activeStudyDeck === "slides");
     el.btnSelectStudyPdf.classList.toggle("active", activeStudyDeck === "pdf");
+    el.btnSelectStudyAi.classList.toggle("active", activeStudyDeck === "ai");
 
     if (isStudyExam1) {
       el.studyViewSwitch.hidden = true;
@@ -2544,6 +2983,7 @@
       if (activeStudyDeck === "moodle") await loadExam2Data();
       else if (activeStudyDeck === "slides") await loadStudySlidesData();
       else if (activeStudyDeck === "pdf") await loadPdfBankData();
+      else if (activeStudyDeck === "ai") await loadAiBankData();
       el.studyLoadingState.hidden = true;
       renderStudyTextMode();
     } catch (err) {
@@ -2767,7 +3207,7 @@
     });
 
     // Exam deck tabs
-    [el.btnSelectExam1, el.btnSelectExam2, el.btnSelectExam3].forEach((btn) => {
+    [el.btnSelectExam1, el.btnSelectExam2, el.btnSelectExam3, el.btnSelectExam4].forEach((btn) => {
       btn.addEventListener("click", () => {
         const nextId = btn.dataset.examId;
         if (!nextId || activeExamId === nextId) return;
@@ -2804,8 +3244,20 @@
       regenerateExam3(Boolean(el.chkExam3InScope.checked), false);
     });
 
-    // Exam 2 & Exam 3 text cards delegated click
-    [el.exam2Pane, el.exam3QuestionList].forEach((container) => {
+    // Exam 4 controls (3 chế độ đều giữ cứng tỷ trọng 4-8-10-10-8 = 40 câu)
+    [el.btnExam4ModeHybrid, el.btnExam4ModeCalc, el.btnExam4ModeAll].forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const nextMode = btn.dataset.exam4Mode;
+        if (!nextMode || stores.exams.exam4.exam4Mode === nextMode) return;
+        regenerateExam4(nextMode, false);
+      });
+    });
+    el.btnRegenerateExam4.addEventListener("click", () => {
+      regenerateExam4(stores.exams.exam4.exam4Mode || "hybrid", false);
+    });
+
+    // Exam 2, Exam 3 & Exam 4 text cards delegated click
+    [el.exam2Pane, el.exam3QuestionList, el.exam4QuestionList].forEach((container) => {
       container.addEventListener("click", (e) => {
         const btn = e.target.closest("button[data-action]");
         if (!btn) return;
@@ -2859,7 +3311,7 @@
       const ex = getActiveExamState();
 
       if (action === "jump-question") {
-        const prefix = activeExamId === "exam3" ? "exam3-q" : "exam2-q";
+        const prefix = activeExamId === "exam4" ? "exam4-q" : activeExamId === "exam3" ? "exam3-q" : "exam2-q";
         const target = document.getElementById(`${prefix}-${qKey}`);
         if (target) {
           closeDrawer();
@@ -2906,7 +3358,7 @@
     });
 
     // Study deck tabs & view modes
-    [el.btnSelectStudyExam1, el.btnSelectStudyMoodle, el.btnSelectStudySlides, el.btnSelectStudyPdf].forEach((btn) => {
+    [el.btnSelectStudyExam1, el.btnSelectStudyMoodle, el.btnSelectStudySlides, el.btnSelectStudyPdf, el.btnSelectStudyAi].forEach((btn) => {
       btn.addEventListener("click", () => {
         const nextDeck = btn.dataset.studyDeck;
         if (!nextDeck || activeStudyDeck === nextDeck) return;
@@ -2914,6 +3366,44 @@
         renderShell();
         window.scrollTo({ top: 0 });
       });
+    });
+
+    // Study Tab 5 (AI Theory + Calc Trainer) controls
+    [el.btnAiSubTheory, el.btnAiSubCalc].forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const nextSub = btn.dataset.aiSub === "calc" ? "calc" : "theory";
+        if (stores.study.ai.subMode === nextSub) return;
+        stores.study.ai.subMode = nextSub;
+        stores.study.ai.statusFilter = "all";
+        stores.study.ai.cardIndex = 0;
+        saveStudy("ai");
+        renderStudyTextMode();
+      });
+    });
+
+    el.aiCalcChapterSelect.addEventListener("change", (e) => {
+      stores.study.ai.calcChapter = e.target.value || "all";
+      saveStudy("ai");
+    });
+
+    el.aiCalcCountSelect.addEventListener("change", (e) => {
+      stores.study.ai.calcCount = Number(e.target.value) || 10;
+      saveStudy("ai");
+    });
+
+    el.btnAiCalcGenerate.addEventListener("click", () => {
+      const st = stores.study.ai;
+      st.calcChapter = el.aiCalcChapterSelect.value || "all";
+      st.calcCount = Number(el.aiCalcCountSelect.value) || 10;
+      st.calcQuestions = generateStudyAiCalcBatch(st.calcChapter, st.calcCount);
+      st.calcSelected = {};
+      st.calcChecked = {};
+      st.calcRevealed = {};
+      st.statusFilter = "all";
+      st.cardIndex = 0;
+      saveStudy("ai");
+      renderStudyTextMode();
+      showToast(`Đã sinh ${st.calcQuestions.length} bài tính toán mới!`);
     });
 
     [el.btnStudyViewList, el.btnStudyViewCard].forEach((btn) => {
@@ -3090,7 +3580,25 @@
 
     el.btnStudyReset.addEventListener("click", () => {
       if (!window.confirm("Xóa toàn bộ tiến độ ôn tập của bộ câu hỏi hiện tại?")) return;
-      stores.study[activeStudyDeck] = createDefaultStudyState(activeStudyDeck);
+      if (isStudyAiCalcMode()) {
+        const st = stores.study.ai;
+        st.calcSelected = {};
+        st.calcChecked = {};
+        st.calcRevealed = {};
+        st.statusFilter = "all";
+        st.cardIndex = 0;
+      } else if (activeStudyDeck === "ai") {
+        const st = stores.study.ai;
+        st.selected = {};
+        st.checked = {};
+        st.revealed = {};
+        st.order = [];
+        st.statusFilter = "all";
+        st.topicFilter = "all";
+        st.cardIndex = 0;
+      } else {
+        stores.study[activeStudyDeck] = createDefaultStudyState(activeStudyDeck);
+      }
       saveStudy(activeStudyDeck);
       renderStudyTextMode();
       showToast("Đã đặt lại tiến độ ôn tập!");
@@ -3127,32 +3635,33 @@
       const q = raw.find((item) => String(item.id) === qKey);
       if (!q) return;
       const st = stores.study[activeStudyDeck];
+      const maps = getStudyProgressMaps(st);
 
       if (action === "study-select") {
         const opt = btn.dataset.option;
-        const cur = getSelected(st.selected, q.id);
+        const cur = getSelected(maps.selected, q.id);
         if (q.multi) {
           const next = cur.includes(opt)
             ? cur.filter((x) => x !== opt)
-            : [...cur, opt].sort((a, b) => OPTIONS.indexOf(a) - OPTIONS.indexOf(b));
-          if (next.length > 0) st.selected[qKey] = next;
-          else delete st.selected[qKey];
+            : normalizeOptionList([...cur, opt]);
+          if (next.length > 0) maps.selected[qKey] = next;
+          else delete maps.selected[qKey];
         } else {
-          st.selected[qKey] = [opt];
-          st.checked[qKey] = true;
-          st.revealed[qKey] = true;
+          maps.selected[qKey] = [opt];
+          maps.checked[qKey] = true;
+          maps.revealed[qKey] = true;
         }
       } else if (action === "study-check") {
-        if (getSelected(st.selected, q.id).length === 0) return;
-        st.checked[qKey] = true;
-        st.revealed[qKey] = true;
+        if (getSelected(maps.selected, q.id).length === 0) return;
+        maps.checked[qKey] = true;
+        maps.revealed[qKey] = true;
       } else if (action === "study-reveal") {
-        if (st.revealed[qKey]) delete st.revealed[qKey];
-        else st.revealed[qKey] = true;
+        if (maps.revealed[qKey]) delete maps.revealed[qKey];
+        else maps.revealed[qKey] = true;
       } else if (action === "study-retry") {
-        delete st.selected[qKey];
-        delete st.checked[qKey];
-        delete st.revealed[qKey];
+        delete maps.selected[qKey];
+        delete maps.checked[qKey];
+        delete maps.revealed[qKey];
       }
       saveStudy(activeStudyDeck);
       renderStudyTextMode();
@@ -3220,8 +3729,9 @@
   bindEvents();
   applyHashOnStartup();
   renderShell();
-  // Tải nhẹ pdf_bank ở nền để cập nhật số câu trên nút Landing / tab
+  // Tải nhẹ pdf_bank & ai_bank ở nền để cập nhật số câu động trên nút Landing / tab
   loadPdfBankData().then((ok) => {
     if (ok && currentView === "landing") updateLandingBadges();
   });
+  loadAiBankData();
 })();

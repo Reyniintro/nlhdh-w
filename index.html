@@ -59,6 +59,14 @@
               </span>
               <span class="launch-badge" id="badgeLandingExam3">Random →</span>
             </button>
+
+            <button type="button" class="launch-btn launch-btn-exam launch-btn-ai" data-launch-mode="exam" data-launch-target="exam4">
+              <span class="launch-main">
+                <strong>Đề 4: AI Sinh Động (40 câu / 45')</strong>
+                <small id="subLandingExam4">Sinh bài toán mới vô hạn + Kho AI Lý thuyết · Giữ chuẩn tỷ trọng CK</small>
+              </span>
+              <span class="launch-badge" id="badgeLandingExam4">AI Mới →</span>
+            </button>
           </div>
         </article>
 
@@ -102,6 +110,14 @@
                 <small>Tìm kiếm từ khóa realtime · Phân trang 20 câu/trang</small>
               </span>
               <span class="launch-badge" id="badgeLandingPdf">PDF →</span>
+            </button>
+
+            <button type="button" class="launch-btn launch-btn-study" data-launch-mode="study" data-launch-target="ai">
+              <span class="launch-main">
+                <strong>Ôn kho AI Lý thuyết + Luyện tính toán</strong>
+                <small>Đọc code đồng bộ, cơ chế HĐH &amp; tự sinh câu tính toán theo từng chương</small>
+              </span>
+              <span class="launch-badge" id="badgeLandingAi">AI + ∞ →</span>
             </button>
           </div>
         </article>
@@ -159,6 +175,9 @@
             <button type="button" class="deck-tab" id="btnSelectExam3" data-exam-id="exam3">
               Đề 3: Random <span class="tab-count">40 câu / 45'</span>
             </button>
+            <button type="button" class="deck-tab" id="btnSelectExam4" data-exam-id="exam4">
+              Đề 4: AI Sinh Động <span class="tab-count">40 câu / 45'</span>
+            </button>
           </div>
         </div>
 
@@ -183,6 +202,9 @@
             </button>
             <button type="button" class="deck-tab" id="btnSelectStudyPdf" data-study-deck="pdf">
               Ngân hàng PDF <span class="tab-count" id="tabCountPdf">PDF</span>
+            </button>
+            <button type="button" class="deck-tab" id="btnSelectStudyAi" data-study-deck="ai">
+              AI Lý thuyết &amp; Tính toán <span class="tab-count" id="tabCountAi">AI + ∞</span>
             </button>
           </div>
         </div>
@@ -257,6 +279,30 @@
         </div>
         <div id="exam3Notice" class="info-banner" hidden></div>
         <div id="exam3QuestionList" class="text-exam-list"></div>
+      </div>
+
+      <!-- ĐỀ 4: AI SINH ĐỘNG 40 CÂU / 45 PHÚT (HYBRID) -->
+      <div id="exam4Pane" hidden>
+        <div class="exam4-toolbar" id="exam4Toolbar">
+          <div class="exam4-mode-group" role="group" aria-label="Chọn chế độ sinh Đề 4">
+            <button type="button" class="exam4-mode-btn active" id="btnExam4ModeHybrid" data-exam4-mode="hybrid">
+              Chuẩn AI (50/50)
+            </button>
+            <button type="button" class="exam4-mode-btn" id="btnExam4ModeCalc" data-exam4-mode="calc">
+              Thuần Tính toán
+            </button>
+            <button type="button" class="exam4-mode-btn" id="btnExam4ModeAll" data-exam4-mode="all">
+              Siêu Trộn (All-in-One)
+            </button>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="btnRegenerateExam4">
+            Tạo đề AI 40 câu mới
+          </button>
+        </div>
+        <div class="exam4-quota-bar" id="exam4QuotaBar">
+          Tỷ trọng chuẩn CK (40 câu / 45'): Đầu Ch2 (4) · Đồng bộ hóa (8) · Bộ nhớ (10) · Vào/Ra &amp; Đĩa (10) · Hệ thống File (8)
+        </div>
+        <div id="exam4QuestionList" class="text-exam-list"></div>
       </div>
     </section>
 
@@ -439,6 +485,43 @@
         </div>
       </div>
 
+      <!-- Bộ điều khiển riêng cho Tab 5: Ôn Kho AI Lý thuyết + Luyện sinh câu tính toán -->
+      <div class="ai-study-controls" id="aiStudyControls" hidden>
+        <div class="ai-study-subtabs" role="tablist" aria-label="Chọn nhánh ôn tập AI">
+          <button type="button" class="filter-pill active" id="btnAiSubTheory" data-ai-sub="theory">
+            Kho AI Lý thuyết &amp; Đọc code
+          </button>
+          <button type="button" class="filter-pill" id="btnAiSubCalc" data-ai-sub="calc">
+            Luyện sinh câu tính toán theo chương
+          </button>
+        </div>
+
+        <div class="ai-calc-bar" id="aiCalcBar" hidden>
+          <label class="study-topic-wrap">
+            <span class="sr-only">Chọn chương sinh câu tính toán</span>
+            <select id="aiCalcChapterSelect" class="page-select">
+              <option value="all">Tất cả 5 chương (ngẫu nhiên)</option>
+              <option value="Đầu Ch2 (Tiến trình & CPU)">Đầu Ch2 (Tiến trình &amp; CPU)</option>
+              <option value="Đồng bộ hóa">Đồng bộ hóa</option>
+              <option value="Quản lý bộ nhớ">Quản lý bộ nhớ</option>
+              <option value="Vào/Ra & Đĩa">Vào/Ra &amp; Đĩa</option>
+              <option value="Hệ thống File">Hệ thống File</option>
+            </select>
+          </label>
+          <label class="study-topic-wrap">
+            <span class="sr-only">Số lượng câu cần sinh</span>
+            <select id="aiCalcCountSelect" class="page-select">
+              <option value="5">5 câu</option>
+              <option value="10" selected>10 câu</option>
+              <option value="15">15 câu</option>
+            </select>
+          </label>
+          <button type="button" class="btn btn-primary btn-sm" id="btnAiCalcGenerate">
+            Sinh bộ bài tính toán mới
+          </button>
+        </div>
+      </div>
+
       <!-- Bộ lọc riêng cho Ngân hàng PDF (chương + tìm kiếm realtime) -->
       <div class="pdf-controls-box" id="pdfControlsBox" hidden>
         <div class="pdf-search-row">
@@ -551,6 +634,7 @@
   <!-- Toast thông báo -->
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
+  <script src="./generator.js"></script>
   <script src="./app.js"></script>
 </body>
 </html>

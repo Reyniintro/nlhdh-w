@@ -2,17 +2,17 @@
   "use strict";
 
   const STORAGE_VERSION = "v4";
-  const EXAM3_STORAGE_VERSION = "v5";
+  const EXAM3_STORAGE_VERSION = "v6";
   const STORAGE_VERSION_KEY = "nlhdh_storage_version";
   const EXAM3_VERSION_KEY = "nlhdh_exam3_version";
   const STORE_KEYS = {
     exam1: "nlhdh_v4_exam1",
     exam2: "nlhdh_v4_exam2",
-    exam3: "nlhdh_v5_exam3",
+    exam3: "nlhdh_v6_exam3",
     studyExam1: "nlhdh_v4_study_exam1",
     studyMoodle: "nlhdh_v4_study_moodle",
     studySlides: "nlhdh_v4_study_slides",
-    studyPdf: "nlhdh_v4_study_pdf",
+    studyPdf: "nlhdh_v6_study_pdf",
   };
 
   const OPTIONS = ["A", "B", "C", "D"];
@@ -270,10 +270,13 @@
         toDelete.forEach((k) => localStorage.removeItem(k));
         localStorage.setItem(STORAGE_VERSION_KEY, STORAGE_VERSION);
       }
-      // Nâng riêng Đề 3 lên v5 để sinh lại đề mới sạch theo cơ cấu 6 nhóm (giữ nguyên Đề 1, Đề 2, Slide)
+      // Nâng riêng Đề 3 & Ngân hàng PDF lên v6 để xóa cache ID cũ đã lọc bỏ (giữ nguyên Đề 1, Đề 2, Slide)
       if (localStorage.getItem(EXAM3_VERSION_KEY) !== EXAM3_STORAGE_VERSION) {
         localStorage.removeItem("nlhdh_v4_exam3");
+        localStorage.removeItem("nlhdh_v5_exam3");
+        localStorage.removeItem("nlhdh_v4_study_pdf");
         localStorage.removeItem(STORE_KEYS.exam3);
+        localStorage.removeItem(STORE_KEYS.studyPdf);
         localStorage.setItem(EXAM3_VERSION_KEY, EXAM3_STORAGE_VERSION);
       }
     } catch {
@@ -441,19 +444,25 @@
     }, 2800);
   }
 
+  function normalizeOptionList(arr) {
+    if (!Array.isArray(arr)) return [];
+    const seen = new Set();
+    arr.forEach((raw) => {
+      const opt = String(raw).trim().toUpperCase();
+      if (OPTIONS.includes(opt)) seen.add(opt);
+    });
+    return Array.from(seen).sort((a, b) => OPTIONS.indexOf(a) - OPTIONS.indexOf(b));
+  }
+
   function getSelected(map, key) {
     const ans = map ? map[String(key)] : null;
-    if (!Array.isArray(ans) || ans.length === 0) return [];
-    return ans.filter((o) => OPTIONS.includes(o));
+    return normalizeOptionList(ans);
   }
 
   function countAnswered(map, total) {
     let count = 0;
     for (let q = 1; q <= total; q++) {
-      const ans = map ? map[String(q)] : null;
-      if (Array.isArray(ans) && ans.length > 0 && ans.some((o) => OPTIONS.includes(o))) {
-        count++;
-      }
+      if (getSelected(map, q).length > 0) count++;
     }
     return count;
   }
@@ -467,26 +476,33 @@
   }
 
   function isAnyOptionAccepted(key) {
-    return Boolean(key && !key.multi && Array.isArray(key.correct) && key.correct.length > 1);
+    const corr = key ? normalizeOptionList(key.correct) : [];
+    return Boolean(key && !key.multi && corr.length > 1);
   }
 
   function formatCorrectLabel(key) {
     if (!key || !Array.isArray(key.correct)) return "-";
+    const corr = normalizeOptionList(key.correct);
     if (isAnyOptionAccepted(key)) {
-      return `${key.correct.join(" / ")} (Bất kỳ - Lỗi đề gốc)`;
+      return `${corr.join(" / ")} (Bất kỳ - Lỗi đề gốc)`;
     }
-    return key.correct.join(", ");
+    return corr.join(", ");
   }
 
   function evaluateAnswer(selected, key) {
-    if (!key) return selected.length > 0 ? "answered" : "unanswered";
-    if (!Array.isArray(selected) || selected.length === 0) return "unanswered";
+    const userAns = normalizeOptionList(selected);
+    if (!key) return userAns.length > 0 ? "answered" : "unanswered";
+    if (userAns.length === 0) return "unanswered";
+
+    const correctArr = normalizeOptionList(key.correct);
+    if (correctArr.length === 0) return "wrong";
+
     if (key.multi) {
-      return selected.length === key.correct.length && key.correct.every((c) => selected.includes(c))
+      return userAns.length === correctArr.length && userAns.every((x) => correctArr.includes(x))
         ? "correct"
         : "wrong";
     }
-    return selected.length === 1 && key.correct.includes(selected[0]) ? "correct" : "wrong";
+    return userAns.length === 1 && correctArr.includes(userAns[0]) ? "correct" : "wrong";
   }
 
   function buildDataTableElement(tableData) {
@@ -606,7 +622,8 @@
     }
 
     const existing = getExam3Questions();
-    if (existing.length === 0) {
+    const expectedLen = Math.min(EXAM3_TARGET_COUNT, pool.length);
+    if (existing.length === 0 || existing.length < expectedLen) {
       ex3.questionIds = pickQuotaRandomIds(ex3.inScopeOnly, EXAM3_TARGET_COUNT);
       ex3.multiMode = {};
       getExam3Questions().forEach((q, idx) => {
@@ -1201,7 +1218,7 @@
       const isAnswered = selected.length > 0;
       const isFlagged = Boolean(ex.flags[qKey]);
       const ev = isGraded ? summary.details[q - 1] : null;
-      const isMulti = isGraded ? Boolean(ev.key && ev.key.multi) : Boolean(ex.multiMode[qKey]);
+      const isMulti = isGraded ? Boolean(ev.key && ev.key.multi) : isExamQuestionMulti(activeExamId, q);
 
       if (isGraded) {
         if (ex.filter === "correct" && ev.status !== "correct") continue;
@@ -1284,15 +1301,17 @@
         expBtn.textContent = `${label} ${isExpanded ? "▴" : "▾"}`;
         toolsWrap.appendChild(expBtn);
       } else {
-        const multiBtn = document.createElement("button");
-        multiBtn.type = "button";
-        multiBtn.className = "tool-toggle";
-        if (isMulti) multiBtn.classList.add("multi-active");
-        multiBtn.textContent = "☑";
-        multiBtn.title = isMulti ? "Tắt chọn nhiều đáp án" : "Bật chọn nhiều đáp án";
-        multiBtn.dataset.action = "toggle-multi";
-        multiBtn.dataset.question = qKey;
-        toolsWrap.appendChild(multiBtn);
+        if (!isTextExam) {
+          const multiBtn = document.createElement("button");
+          multiBtn.type = "button";
+          multiBtn.className = "tool-toggle";
+          if (isMulti) multiBtn.classList.add("multi-active");
+          multiBtn.textContent = "☑";
+          multiBtn.title = isMulti ? "Tắt chọn nhiều đáp án" : "Bật chọn nhiều đáp án";
+          multiBtn.dataset.action = "toggle-multi";
+          multiBtn.dataset.question = qKey;
+          toolsWrap.appendChild(multiBtn);
+        }
 
         const flagBtn = document.createElement("button");
         flagBtn.type = "button";
@@ -1342,7 +1361,7 @@
       const qKey = String(qNum);
       const selected = getSelected(ex.answers, qNum);
       const isFlagged = Boolean(ex.flags[qKey]);
-      const isMulti = isGraded ? Boolean(q.multi) : Boolean(ex.multiMode[qKey] || q.multi);
+      const isMulti = Boolean(q.multi);
       const ev = isGraded && summary ? summary.details[idx] : null;
 
       const card = document.createElement("article");
@@ -1515,18 +1534,31 @@
     renderTextExamCards(el.exam3QuestionList, "exam3", qs, "exam3-q");
   }
 
+  function isExamQuestionMulti(examId, qNum) {
+    const idx = Number(qNum) - 1;
+    if (examId === "exam2") {
+      const q = cache.exam2Questions[idx];
+      return Boolean(q && q.multi);
+    }
+    if (examId === "exam3") {
+      const q = getExam3Questions()[idx];
+      return Boolean(q && q.multi);
+    }
+    return Boolean(stores.exams.exam1.multiMode[String(qNum)]);
+  }
+
   // ===== EXAM INTERACTIONS =====
   function selectExamOption(qKey, opt) {
     const ex = getActiveExamState();
     if (ex.submitted) return;
 
     const current = getSelected(ex.answers, qKey);
-    const isMulti = Boolean(ex.multiMode[qKey]);
+    const isMulti = isExamQuestionMulti(activeExamId, qKey);
 
     if (isMulti) {
       const next = current.includes(opt)
         ? current.filter((x) => x !== opt)
-        : [...current, opt].sort((a, b) => OPTIONS.indexOf(a) - OPTIONS.indexOf(b));
+        : normalizeOptionList([...current, opt]);
       if (next.length > 0) ex.answers[qKey] = next;
       else delete ex.answers[qKey];
     } else {

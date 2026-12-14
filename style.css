@@ -529,6 +529,7 @@ input {
 
 .exam-toolbar,
 .exam3-toolbar,
+.exam4-toolbar,
 .study-img-banner {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -541,6 +542,105 @@ input {
   flex-wrap: wrap;
   gap: 10px;
   box-shadow: var(--shadow-sm);
+}
+
+.exam4-mode-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  background: var(--surface-muted);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 3px;
+  gap: 3px;
+}
+
+.exam4-mode-btn {
+  border: none;
+  background: transparent;
+  padding: 6px 11px;
+  border-radius: 7px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.exam4-mode-btn:hover {
+  color: var(--text);
+}
+
+.exam4-mode-btn.active {
+  background: var(--primary);
+  color: #fff;
+  box-shadow: var(--shadow-sm);
+}
+
+.exam4-quota-bar {
+  background: var(--primary-soft);
+  border: 1px solid #b7dfd7;
+  color: #0d5f59;
+  border-radius: var(--radius-md);
+  padding: 8px 13px;
+  margin-bottom: 14px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+/* Badge nguồn trên thẻ câu hỏi Đề 4 */
+.origin-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 750;
+  letter-spacing: 0.01em;
+}
+
+.origin-badge.origin-gen {
+  background: #ecfeff;
+  color: #0e7490;
+  border: 1px solid #a5f3fc;
+}
+
+.origin-badge.origin-ai {
+  background: #f5f3ff;
+  color: #6d28d9;
+  border: 1px solid #ddd6fe;
+}
+
+.origin-badge.origin-pdf {
+  background: #f1f5f9;
+  color: #334155;
+  border: 1px solid #cbd5e1;
+}
+
+/* Study Tab 5: AI Theory + Calc controls */
+.ai-study-controls {
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.ai-study-subtabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ai-calc-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  background: var(--study-soft);
+  border: 1px solid var(--study-border);
+  border-radius: 10px;
+  padding: 10px 12px;
 }
 
 .exam3-toolbar-left {

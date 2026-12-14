@@ -1,0 +1,239 @@
+[
+  {
+    "id": 1,
+    "topic": "Cụm 1 - Đồng bộ hóa",
+    "multi": false,
+    "question": "Trong quản lý tiến trình, vai trò của semaphore là gì?",
+    "options": { "A": "Đồng bộ truy cập của nhiều tiến trình tới tài nguyên dùng chung", "B": "Cấp phát bộ nhớ", "C": "Quản lý thiết bị I/O", "D": "Tạo các tiến trình mới" },
+    "correct": ["A"],
+    "explanation": "Semaphore là công cụ đồng bộ hóa giúp điều phối quyền truy cập tài nguyên găng và phối hợp thứ tự giữa các tiến trình."
+  },
+  {
+    "id": 2,
+    "topic": "Cụm 1 - Đồng bộ hóa",
+    "multi": true,
+    "question": "Sử dụng giải pháp sleep và wakeup trong giao tiếp liên tiến trình sẽ ________ và ________. (Chọn nhiều đáp án)",
+    "options": {
+      "A": "gây ra vấn đề đảo ngược quyền ưu tiên",
+      "B": "không lãng phí thời gian của CPU",
+      "C": "làm cho tiến trình bị chặn lại khi không thể vào CS cho đến khi tiến trình khác thức nó dậy",
+      "D": "gây ra những hiệu quả không mong muốn"
+    },
+    "correct": ["B", "C"],
+    "explanation": "Sleep & Wakeup khắc phục busy waiting bằng cách chặn tiến trình (không lãng phí CPU) cho đến khi tiến trình khác gọi wakeup. (Đảo ngược quyền ưu tiên là vấn đề của busy waiting)."
+  },
+  {
+    "id": 3,
+    "topic": "Cụm 1 - Đồng bộ hóa",
+    "multi": false,
+    "question": "Vấn đề với Test-and-Set khi nhiều tiến trình đang chờ để vào Critical Section: ________ có thể xảy ra vì các tiến trình cạnh tranh việc truy cập vào tập tài nguyên.",
+    "options": { "A": "deadlock", "B": "starvation", "C": "error", "D": "synchronization" },
+    "correct": ["B"],
+    "explanation": "Test-and-Set đảm bảo loại trừ lẫn nhau nhưng không đảm bảo chờ đợi hữu hạn (bounded waiting), nên một tiến trình có thể bị đói tài nguyên (starvation)."
+  },
+  {
+    "id": 4,
+    "topic": "Đầu Ch2 - Thread (Tham khảo)",
+    "multi": false,
+    "question": "Đối với các thread cùng thuộc chung 1 tiến trình thì tài nguyên nào sau đây KHÔNG được chia sẻ giữa các thread?",
+    "options": { "A": "Ngăn xếp (Stack)", "B": "Code", "C": "Dữ liệu (data)", "D": "Quản lý file" },
+    "correct": ["A"],
+    "explanation": "Các thread cùng tiến trình dùng chung Code, Data, File mở, nhưng mỗi thread có Stack, thanh ghi và Program Counter riêng."
+  },
+  {
+    "id": 5,
+    "topic": "Ch4 - Quản lý bộ nhớ",
+    "multi": false,
+    "question": "Sự nén dữ liệu (compaction/defrag) đề cập đến:",
+    "options": {
+      "A": "một kỹ thuật khắc phục sự phân mảnh trong (internal fragmentation)",
+      "B": "một kỹ thuật phân trang (paging)",
+      "C": "một kỹ thuật khắc phục phân mảnh ngoài (external fragmentation)",
+      "D": "Không có ý nào đúng"
+    },
+    "correct": ["C"],
+    "explanation": "Compaction dồn các vùng nhớ đang sử dụng về một phía để gom các lỗ trống (holes) rời rạc thành vùng trống lớn liên tục -> khắc phục phân mảnh ngoài."
+  },
+  {
+    "id": 6,
+    "topic": "Ch4 - Quản lý bộ nhớ",
+    "multi": false,
+    "question": "Trong kỹ thuật phân trang, khối dữ liệu có kích thước cố định của bộ nhớ vật lý được gọi là ________.",
+    "options": { "A": "Page", "B": "Segment", "C": "Page frame", "D": "Block" },
+    "correct": ["C"],
+    "explanation": "Bộ nhớ logic chia thành các Page; bộ nhớ vật lý chia thành các khối cùng kích thước gọi là Page frame (khung trang)."
+  },
+  {
+    "id": 7,
+    "topic": "Ch4 - Thay thế trang (LRU)",
+    "multi": false,
+    "question": "Xác định số lần xảy ra lỗi trang (page fault) biết thuật toán là LRU, các page tham chiếu theo thứ tự: 1, 2, 4, 5, 2, 1, 2, 4. Giả sử bộ nhớ vật lý có 3 frame (0, 1, 2) và page 1, 2 theo thứ tự đã được nạp sẵn vào bộ nhớ vật lý.",
+    "options": { "A": "3", "B": "4", "C": "5", "D": "6" },
+    "correct": ["B"],
+    "explanation": "Ban đầu có sẵn [1, 2]. Truy cập: 1(Hit), 2(Hit), 4(F1: [1,2,4]), 5(F2 thay 1: [2,4,5]), 2(Hit), 1(F3 thay 4: [5,2,1]), 2(Hit), 4(F4 thay 5: [1,2,4]). Tổng = 4 lỗi trang."
+  },
+  {
+    "id": 8,
+    "topic": "Ch4 & Ch5 - Tổng hợp khái niệm",
+    "multi": false,
+    "question": "Nối cột A và cột B:\nCột A: (1) Swapping | (2) Thrashing | (3) Disk scheduling | (4) Buddy system\nCột B: (a) Giảm hiệu suất | (b) C-SCAN/Elevator | (c) Quản lý bộ nhớ | (d) Chuyển dữ liệu đến/đi ổ đĩa",
+    "options": {
+      "A": "1-d, 2-c, 3-a, 4-b",
+      "B": "1-d, 2-a, 3-b, 4-c",
+      "C": "1-c, 2-a, 3-b, 4-d",
+      "D": "1-d, 2-b, 3-a, 4-c"
+    },
+    "correct": ["B"],
+    "explanation": "Swapping = chuyển dữ liệu đến/đi đĩa (1-d); Thrashing = lỗi trang liên tục gây giảm hiệu suất (2-a); Disk scheduling = C-SCAN/Elevator (3-b); Buddy system = kỹ thuật quản lý bộ nhớ (4-c)."
+  },
+  {
+    "id": 9,
+    "topic": "Ch4 - Ánh xạ bảng trang 1 mức",
+    "multi": false,
+    "question": "Giả sử máy tính có 16 bits địa chỉ ảo (bảng trang 1 mức) và 15 bits địa chỉ vật lý (dùng chung bảng trang 0..15 chuẩn: trang 9 có P/A = 0). Địa chỉ vật lý nào được MMU ánh xạ nếu địa chỉ ảo vào là 1001 0000 0000 0100?",
+    "options": { "A": "101 0000 0000 0100", "B": "100 0000 0000 0100", "C": "Lỗi trang", "D": "000 0000 0000 0100" },
+    "correct": ["C"],
+    "explanation": "4 bit đầu 1001 = trang ảo 9. Tra bảng tại dòng 9 thấy bit P/A = 0 (trang chưa nạp vào RAM) => xảy ra Lỗi trang (Page fault)."
+  },
+  {
+    "id": 10,
+    "topic": "Ch4 - Tách địa chỉ Hex 2 mức",
+    "multi": false,
+    "question": "Giả sử không gian địa chỉ ảo 2^32 bytes, kích thước trang 2^12 bytes, bảng trang 2 mức (10 bits PT1, 10 bits PT2). Nếu địa chỉ ảo là 0x00C01005, giá trị của PT1, PT2, offset trong hệ 10 là bao nhiêu?",
+    "options": { "A": "PT1=3, PT2=1, offset=5", "B": "PT1=11, PT2=1, offset=5", "C": "PT1=10, PT2=8, offset=5", "D": "PT1=2, PT2=1, offset=5" },
+    "correct": ["A"],
+    "explanation": "0x00C01005 đổi ra 32-bit: 00000000 11 | 000000 0001 | 0000 0000 0101 => PT1 = 11(2) = 3; PT2 = 1; offset = 5."
+  },
+  {
+    "id": 11,
+    "topic": "Ch4 - Tính số bit địa chỉ ảo",
+    "multi": false,
+    "question": "Nếu có 4096 pages và mỗi page có kích thước 4096 bytes. Độ dài của địa chỉ ảo là bao nhiêu?",
+    "options": { "A": "24 bits", "B": "26 bits", "C": "22 bits", "D": "20 bits" },
+    "correct": ["A"],
+    "explanation": "log2(4096) + log2(4096) = 12 + 12 = 24 bits."
+  },
+  {
+    "id": 12,
+    "topic": "Ch4 - Bảng trang",
+    "multi": false,
+    "question": "Bit thông tin nào sau đây trong entry của Bảng Trang được sử dụng để xác định lỗi trang?",
+    "options": { "A": "Protection bit", "B": "Modified bit", "C": "Present/Absent bit", "D": "Referenced bit" },
+    "correct": ["C"],
+    "explanation": "Present/Absent bit (hay Valid/Invalid bit) = 0 báo hiệu trang chưa có trong bộ nhớ chính -> phát sinh lỗi trang."
+  },
+  {
+    "id": 13,
+    "topic": "Ch4 - Thay thế trang (NRU)",
+    "multi": false,
+    "question": "Cho 4 page frame (0–3) với thông số Loaded, Last Ref, bit R, M như bảng. Trang nào sẽ được thay thế nếu dùng thuật toán NRU?",
+    "table": {
+      "headers": ["Page", "Loaded", "Last Ref.", "R", "M"],
+      "rows": [
+        ["0", "230", "285", "1", "0"],
+        ["1", "120", "265", "0", "0"],
+        ["2", "140", "270", "0", "1"],
+        ["3", "110", "280", "1", "1"]
+      ]
+    },
+    "options": { "A": "Trang 1", "B": "Trang 0", "C": "Trang 2", "D": "Trang 3" },
+    "correct": ["A"],
+    "explanation": "NRU phân 4 lớp theo (R, M): Lớp 0 (0,0) < Lớp 1 (0,1) < Lớp 2 (1,0) < Lớp 3 (1,1). Trang 1 thuộc Lớp 0 (R=0, M=0) nên bị chọn thay thế đầu tiên."
+  },
+  {
+    "id": 14,
+    "topic": "Ch4 - Phân trang",
+    "multi": false,
+    "question": "Trong một hệ thống sử dụng lược đồ phân trang để quản lý bộ nhớ, không gian bị lãng phí là do:",
+    "options": { "A": "External fragmentation", "B": "Kích thước của page và frame lớn", "C": "Internal fragmentation", "D": "Kích thước của page và frame khác nhau" },
+    "correct": ["C"],
+    "explanation": "Phân trang loại bỏ phân mảnh ngoài nhưng gây ra phân mảnh nội (internal fragmentation) ở trang cuối cùng của tiến trình."
+  },
+  {
+    "id": 15,
+    "topic": "Ch4 - Phân đoạn bộ nhớ",
+    "multi": true,
+    "question": "Phát biểu nào sau đây là đúng về text segment? (Chọn nhiều đáp án)",
+    "options": {
+      "A": "Text segment chứa các chỉ lệnh dưới dạng mã thực thi của chương trình.",
+      "B": "Text segment được tạo ra bởi compiler và assembler bằng cách dịch chương trình sang mã máy.",
+      "C": "Text segment thường là read-only.",
+      "D": "Text segment có thể tăng kích thước."
+    },
+    "correct": ["A", "B", "C"],
+    "explanation": "Text segment (code segment) chứa mã máy do compiler/assembler sinh ra, thường chỉ đọc (read-only) và có kích thước cố định (không tăng kích thước khi chạy)."
+  },
+  {
+    "id": 16,
+    "topic": "Ch4 - Thay thế trang (Second Chance)",
+    "multi": false,
+    "question": "Giả sử các trang nạp vào bộ nhớ theo thứ tự ABCDEFGH, bit R tương ứng là 11110011. Trang nào sẽ được thay thế nếu dùng thuật toán Second Chance?",
+    "options": { "A": "E", "B": "F", "C": "Không có trang nào được thay", "D": "A" },
+    "correct": ["A"],
+    "explanation": "Duyệt từ đầu hàng đợi: A, B, C, D đều có R=1 -> đặt lại R=0 và đẩy xuống cuối. Gặp E có R=0 đầu tiên -> chọn thay thế trang E."
+  },
+  {
+    "id": 17,
+    "topic": "Ch4 - Bit Reference (R)",
+    "multi": true,
+    "question": "Trong kỹ thuật Bộ nhớ ảo, để thay thế trang, bit Reference (R) được sử dụng trong thuật toán nào? (Chọn nhiều đáp án)",
+    "options": { "A": "Aging", "B": "FIFO", "C": "Optimal", "D": "Second chance" },
+    "correct": ["A", "D"],
+    "explanation": "Bit R được dùng trong các thuật toán như NRU, Second Chance, Clock, Aging. FIFO và Optimal không dùng bit R."
+  },
+  {
+    "id": 18,
+    "topic": "Ch5 - Vào/Ra & Đĩa",
+    "multi": false,
+    "question": "Thành phần nào của hệ điều hành quản lý sự giao tiếp giữa thiết bị I/O và CPU?",
+    "options": { "A": "Hệ thống file (File system)", "B": "Quản lý bộ nhớ (Memory Manager)", "C": "Trình điều khiển thiết bị (Device Driver)", "D": "Bộ lập lịch CPU (CPU Scheduler)" },
+    "correct": ["C"],
+    "explanation": "Device Driver là thành phần phần mềm đặc thù của từng thiết bị, quản lý trực tiếp việc giao tiếp giữa thiết bị I/O và CPU."
+  },
+  {
+    "id": 19,
+    "topic": "Ch5 - Đĩa cứng",
+    "multi": false,
+    "question": "________ là thời gian cần thiết để di chuyển cánh tay đĩa (disk arm) đến rãnh (cylinder) yêu cầu.",
+    "options": { "A": "Thời gian tìm kiếm (Seek time)", "B": "Thời gian trễ (Latency time)", "C": "Thời gian truy cập (Access time)", "D": "Độ trễ quay (Rotational delay)" },
+    "correct": ["A"],
+    "explanation": "Seek time là thời gian di chuyển đầu đọc đến đúng cylinder/track; Rotational delay là thời gian chờ sector quay tới dưới đầu đọc."
+  },
+  {
+    "id": 20,
+    "topic": "Ch5 - Đĩa cứng (Format & Dung lượng)",
+    "multi": false,
+    "question": "Thông thường dung lượng của đĩa sau khi format ở mức thấp (low-level format) sẽ thấp hơn ~20% so với chưa format. Lý do là gì?",
+    "options": {
+      "A": "Số sector dự phòng lớn hơn số sector bị đánh dấu bad.",
+      "B": "Số sector dự phòng nhỏ hơn số sector bị đánh dấu bad.",
+      "C": "Xuất hiện các sector bị đánh dấu bad.",
+      "D": "Các sector dự phòng (và thông tin preamble/ECC) không được tính vào dung lượng được định dạng."
+    },
+    "correct": ["D"],
+    "explanation": "Khi low-level format, một phần không gian dùng cho preamble, ECC, khoảng trống giữa các sector và các sector dự phòng nên không tính vào dung lượng khả dụng."
+  },
+  {
+    "id": 21,
+    "topic": "Ch5 - Tính dung lượng HDD & Cylinder Skew",
+    "multi": false,
+    "question": "Cần bao nhiêu cylinder skew cho một đĩa HDD 10.000-RPM với track-to-track seek time 800 micro giây? Biết đĩa có 300 sectors/track, một sector mới đi qua dưới head cứ sau 20 micro giây.",
+    "options": { "A": "20 sectors", "B": "36 sectors", "C": "24 sectors", "D": "40 sectors" },
+    "correct": ["D"],
+    "explanation": "Trong 800 micro giây đầu đọc di chuyển sang track kế tiếp, số sector kịp quay qua dưới head = 800 / 20 = 40 sectors."
+  },
+  {
+    "id": 22,
+    "topic": "Ch6 - Hệ thống File (Bitmap & i-node)",
+    "multi": false,
+    "question": "Sau khi phân vùng đĩa được định dạng lần đầu, bitmap là: 1000 0000 0000 0000 0000 (block đầu cho root). Dùng cấp phát liên tục và luôn tìm block trống đầu tiên có số nhỏ nhất. Lần lượt: Ghi file A (6 block); Ghi file B (5 block); Xóa file A; Ghi file C (8 block); Xóa file B. Hỏi bitmap bây giờ là gì?",
+    "options": {
+      "A": "1111 1110 0000 1100 0000",
+      "B": "1111 1110 0000 1111 1111",
+      "C": "1111 1100 0000 1111 1111",
+      "D": "1000 0000 0000 1111 1111"
+    },
+    "correct": ["D"],
+    "explanation": "Ban đầu: 1(0..0). Ghi A(6): bit 1..6 = 1. Ghi B(5): bit 7..11 = 1. Xóa A: bit 1..6 = 0 (chỉ trống 6 block). Ghi C(8): 6 block đầu không đủ -> phải ghi vào bit 12..19 = 1. Xóa B: bit 7..11 = 0 => Kết quả: 1000 0000 0000 1111 1111."
+  }
+]

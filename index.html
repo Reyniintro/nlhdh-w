@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nguyên lý Hệ điều hành · Thi thử &amp; Ôn tập</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body class="view-landing">
+  <!-- ================================================== -->
+  <!-- MÀN HÌNH CHÍNH (LANDING VIEW - 2 THẺ CHẾ ĐỘ LỚN)  -->
+  <!-- ================================================== -->
+  <section class="landing-view" id="landingView" aria-label="Chọn chế độ học tập">
+    <div class="landing-container">
+      <header class="landing-hero">
+        <div class="landing-brand">
+          <div class="brand-badge brand-badge-lg" aria-hidden="true">OS</div>
+          <div>
+            <span class="landing-kicker">Hệ thống luyện thi trực tuyến · Không cần đăng nhập</span>
+            <h1>Nguyên lý Hệ điều hành</h1>
+          </div>
+        </div>
+        <p class="landing-lead">
+          Chọn một trong <strong>2 chế độ học tập</strong> bên dưới: luyện áp lực phòng thi 45 phút có chấm điểm tự động, hoặc ôn tập tự do xem đáp án tức thì theo từng chương.
+        </p>
+      </header>
+
+      <div class="landing-grid">
+        <!-- THẺ 1: THI THỬ -->
+        <article class="mode-card mode-card-exam">
+          <div class="mode-card-head">
+            <span class="mode-card-tag tag-exam">CHẾ ĐỘ 1 · CÓ BẤM GIỜ</span>
+            <h2>THI THỬ (45 phút)</h2>
+            <p>
+              Bấm giờ chuẩn phòng thi, khóa đáp án đến khi nộp bài, tự động chấm điểm &amp; mở cách giải chi tiết.
+            </p>
+          </div>
+          <div class="mode-card-list">
+            <button type="button" class="launch-btn launch-btn-exam" data-launch-mode="exam" data-launch-target="exam1">
+              <span class="launch-main">
+                <strong>Đề 1: MS Forms (30 câu ảnh)</strong>
+                <small>Đề thi thử chụp màn hình · Cuộn dọc &amp; Zoom</small>
+              </span>
+              <span class="launch-badge" id="badgeLandingExam1">45 phút →</span>
+            </button>
+
+            <button type="button" class="launch-btn launch-btn-exam" data-launch-mode="exam" data-launch-target="exam2">
+              <span class="launch-main">
+                <strong>Đề 2: Moodle (30 câu Text)</strong>
+                <small>Đề số hóa sắc nét kèm bảng TLB, CPU, phân trang</small>
+              </span>
+              <span class="launch-badge" id="badgeLandingExam2">45 phút →</span>
+            </button>
+
+            <button type="button" class="launch-btn launch-btn-exam" data-launch-mode="exam" data-launch-target="exam3">
+              <span class="launch-main">
+                <strong>Đề 3: Random 40 câu / 45' (PDF)</strong>
+                <small>Bốc ngẫu nhiên phân bổ đều các chương từ ngân hàng PDF</small>
+              </span>
+              <span class="launch-badge" id="badgeLandingExam3">Random →</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- THẺ 2: ÔN TẬP -->
+        <article class="mode-card mode-card-study">
+          <div class="mode-card-head">
+            <span class="mode-card-tag tag-study">CHẾ ĐỘ 2 · KHÔNG GIỚI HẠN THỜI GIAN</span>
+            <h2>ÔN TẬP (Tự do)</h2>
+            <p>
+              Không giới hạn thời gian, xem đáp án &amp; lời giải ngay từng câu, lọc theo chương và tìm kiếm.
+            </p>
+          </div>
+          <div class="mode-card-list">
+            <button type="button" class="launch-btn launch-btn-study" data-launch-mode="study" data-launch-target="exam1">
+              <span class="launch-main">
+                <strong>Ôn Đề 1 (30 câu ảnh)</strong>
+                <small>Xem ảnh đề gốc &amp; mở nhanh đáp án + giải thích từng câu</small>
+              </span>
+              <span class="launch-badge">30 câu →</span>
+            </button>
+
+            <button type="button" class="launch-btn launch-btn-study" data-launch-mode="study" data-launch-target="moodle">
+              <span class="launch-main">
+                <strong>Ôn Đề 2 (30 câu Moodle)</strong>
+                <small>Kiểm tra đáp án tức thì · Hỗ trợ chế độ Flashcard</small>
+              </span>
+              <span class="launch-badge">30 câu →</span>
+            </button>
+
+            <button type="button" class="launch-btn launch-btn-study" data-launch-mode="study" data-launch-target="slides">
+              <span class="launch-main">
+                <strong>Ôn 22 câu chụp lớp (Slide)</strong>
+                <small>Trọng tâm Đồng bộ hóa, Bộ nhớ ảo, Vào/Ra &amp; Hệ thống File</small>
+              </span>
+              <span class="launch-badge">22 câu →</span>
+            </button>
+
+            <button type="button" class="launch-btn launch-btn-study" data-launch-mode="study" data-launch-target="pdf">
+              <span class="launch-main">
+                <strong>Ôn Ngân hàng PDF (lọc theo chương)</strong>
+                <small>Tìm kiếm từ khóa realtime · Phân trang 20 câu/trang</small>
+              </span>
+              <span class="launch-badge" id="badgeLandingPdf">PDF →</span>
+            </button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================== -->
+  <!-- TOPBAR KHI ĐANG Ở TRONG BÀI                        -->
+  <!-- ================================================== -->
+  <header class="topbar" id="appTopbar" hidden>
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <button type="button" class="home-btn" id="btnGoHome" title="Quay về màn hình chọn chế độ">
+          ← Trang chủ
+        </button>
+        <div class="brand-badge" aria-hidden="true">OS</div>
+        <div class="brand-text">
+          <h1>Nguyên lý Hệ điều hành</h1>
+        </div>
+      </div>
+
+      <nav class="app-mode-switch" aria-label="Chuyển đổi chế độ chính">
+        <button type="button" class="app-mode-btn mode-exam-tab active" id="btnAppModeExam" data-app-mode="exam">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"></circle>
+            <polyline points="12 7 12 12 15 15"></polyline>
+          </svg>
+          <span>THI THỬ</span>
+        </button>
+        <button type="button" class="app-mode-btn mode-study-tab" id="btnAppModeStudy" data-app-mode="study">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+          </svg>
+          <span>ÔN TẬP</span>
+        </button>
+      </nav>
+
+      <div class="topbar-spacer" aria-hidden="true"></div>
+    </div>
+
+    <!-- SUB-HEADER: BADGE TRẠNG THÁI + CHỌN ĐỀ -->
+    <div class="subbar">
+      <div class="subbar-inner" id="examSubbar">
+        <div class="subbar-left-group">
+          <span class="status-mode-badge badge-mode-exam">ĐANG Ở CHẾ ĐỘ THI THỬ</span>
+          <div class="deck-tabs" role="tablist" aria-label="Chọn bộ đề thi thử">
+            <button type="button" class="deck-tab active" id="btnSelectExam1" data-exam-id="exam1">
+              Đề 1: MS Forms <span class="tab-count">30 ảnh</span>
+            </button>
+            <button type="button" class="deck-tab" id="btnSelectExam2" data-exam-id="exam2">
+              Đề 2: Moodle <span class="tab-count">30 Text</span>
+            </button>
+            <button type="button" class="deck-tab" id="btnSelectExam3" data-exam-id="exam3">
+              Đề 3: Random <span class="tab-count">40 câu / 45'</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="mode-switch" id="imgViewSwitch" role="group" aria-label="Chế độ xem đề ảnh">
+          <button type="button" class="mode-btn active" id="btnModeScroll" data-mode="scroll">Cuộn dọc</button>
+          <button type="button" class="mode-btn" id="btnModeSingle" data-mode="single">Từng ảnh</button>
+        </div>
+      </div>
+
+      <div class="subbar-inner" id="studySubbar" hidden>
+        <div class="subbar-left-group">
+          <span class="status-mode-badge badge-mode-study">ĐANG Ở CHẾ ĐỘ ÔN TẬP</span>
+          <div class="deck-tabs" role="tablist" aria-label="Chọn bộ câu hỏi ôn tập">
+            <button type="button" class="deck-tab" id="btnSelectStudyExam1" data-study-deck="exam1">
+              Ôn Đề 1 <span class="tab-count">30 ảnh</span>
+            </button>
+            <button type="button" class="deck-tab" id="btnSelectStudyMoodle" data-study-deck="moodle">
+              Ôn Đề 2 <span class="tab-count">30 Moodle</span>
+            </button>
+            <button type="button" class="deck-tab active" id="btnSelectStudySlides" data-study-deck="slides">
+              Ôn Slide <span class="tab-count">22 câu</span>
+            </button>
+            <button type="button" class="deck-tab" id="btnSelectStudyPdf" data-study-deck="pdf">
+              Ngân hàng PDF <span class="tab-count" id="tabCountPdf">PDF</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="mode-switch" id="studyViewSwitch" role="group" aria-label="Chế độ hiển thị ôn tập">
+          <button type="button" class="mode-btn active" id="btnStudyViewList" data-study-view="list">Danh sách</button>
+          <button type="button" class="mode-btn" id="btnStudyViewCard" data-study-view="card">Từng câu</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================================================== -->
+  <!-- CHẾ ĐỘ 1: THI THỬ (2 CỘT 70% / 30%)               -->
+  <!-- ================================================== -->
+  <main class="workspace" id="examWorkspace" hidden>
+    <section class="exam-pane" aria-label="Nội dung đề thi">
+      <div id="examLoadingState" class="state-box" hidden>
+        <div class="spinner" aria-hidden="true"></div>
+        <p>Đang tải nội dung đề thi...</p>
+      </div>
+
+      <div id="examErrorState" class="state-box state-error" hidden>
+        <p id="examErrorMessage">Không thể tải dữ liệu đề thi.</p>
+        <button type="button" class="btn btn-primary" id="btnRetryExam">Thử tải lại</button>
+      </div>
+
+      <!-- ĐỀ 1: DẠNG ẢNH (MS FORMS) -->
+      <div id="exam1Pane" hidden>
+        <div class="exam-toolbar" id="singleToolbar" hidden>
+          <div class="single-nav">
+            <button type="button" class="btn btn-secondary btn-sm" id="btnPrevImg" aria-label="Ảnh trước">← Trước</button>
+            <label class="page-select-wrap">
+              <span class="sr-only">Chọn trang ảnh</span>
+              <select id="pageSelect" class="page-select"></select>
+            </label>
+            <span class="page-total" id="singleCounter">/ 30</span>
+            <button type="button" class="btn btn-secondary btn-sm" id="btnNextImg" aria-label="Ảnh sau">Sau →</button>
+          </div>
+          <span class="keyboard-hint">Phím ← / → để chuyển ảnh</span>
+        </div>
+
+        <div id="scrollContainer" class="scroll-gallery" hidden></div>
+
+        <div id="singleContainer" class="single-viewer" hidden>
+          <figure class="single-frame">
+            <div class="image-meta-bar">
+              <span class="image-badge" id="singleImageLabel">Ảnh 1 / 30</span>
+              <button type="button" class="icon-btn zoom-trigger" id="btnSingleZoom" title="Phóng to ảnh">Phóng to</button>
+            </div>
+            <img id="singleImage" src="" alt="Ảnh đề thi" />
+          </figure>
+        </div>
+      </div>
+
+      <!-- ĐỀ 2: DẠNG TEXT SẠCH (MOODLE 30 CÂU) -->
+      <div id="exam2Pane" class="text-exam-list" hidden></div>
+
+      <!-- ĐỀ 3: RANDOM 40 CÂU / 45 PHÚT (PDF BANK) -->
+      <div id="exam3Pane" hidden>
+        <div class="exam3-toolbar" id="exam3Toolbar">
+          <div class="exam3-toolbar-left">
+            <label class="checkbox-label">
+              <input type="checkbox" id="chkExam3InScope" checked />
+              <span>Đề chuẩn cuối kỳ (Bỏ Ch1, giữ 4 câu Đầu Ch2)</span>
+            </label>
+            <span class="exam3-pool-note" id="exam3PoolNote"></span>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="btnRegenerateExam3">
+            Tạo đề Random 40 câu mới
+          </button>
+        </div>
+        <div id="exam3Notice" class="info-banner" hidden></div>
+        <div id="exam3QuestionList" class="text-exam-list"></div>
+      </div>
+    </section>
+
+    <!-- CỘT PHẢI (30%): PHIẾU LÀM BÀI / LƯỚI 1-40 -->
+    <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+    <aside class="sheet-pane" id="sheetPane" aria-label="Phiếu trả lời">
+      <div class="sheet-card">
+        <div class="sheet-mobile-header">
+          <strong id="mobileSheetTitle">Phiếu làm bài</strong>
+          <button type="button" class="icon-btn" id="btnCloseDrawer" aria-label="Đóng phiếu làm bài">✕</button>
+        </div>
+
+        <!-- Đồng hồ đếm ngược 45:00 -->
+        <div class="timer-box" id="timerBox">
+          <div class="timer-top">
+            <span class="timer-label">Thời gian còn lại</span>
+            <span class="timer-status" id="timerStatus">Chờ bắt đầu</span>
+          </div>
+          <div class="timer-display" id="timerDisplay" aria-live="off">45:00</div>
+          <div class="timer-actions">
+            <button type="button" class="btn btn-primary btn-sm" id="btnTimerToggle">Bắt đầu</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="btnTimerReset">Đặt lại</button>
+          </div>
+        </div>
+
+        <!-- Bảng kết quả sau khi nộp bài -->
+        <div class="result-summary" id="resultSummary" hidden>
+          <div class="result-header">
+            <div>
+              <span class="result-kicker">Kết quả bài làm</span>
+              <div class="result-main-score">
+                <strong id="scoreFraction">0/30</strong>
+                <span class="score-ten" id="scoreTen">0.00 điểm</span>
+              </div>
+            </div>
+            <div class="result-time-pill" id="resultTimeSpent">Thời gian: 00:00</div>
+          </div>
+
+          <div class="result-scope-bar" id="resultScopeBar">
+            <span>Trong phạm vi thi CK:</span>
+            <strong id="scoreInScope">0/0 (0.00 đ)</strong>
+          </div>
+
+          <!-- Thống kê theo từng chương (hiện cho Đề 3 Random) -->
+          <div class="chapter-stats-box" id="chapterStatsBox" hidden></div>
+
+          <div class="result-breakdown">
+            <span class="stat-chip stat-correct">Đúng: <strong id="statCorrect">0</strong></span>
+            <span class="stat-chip stat-wrong">Sai: <strong id="statWrong">0</strong></span>
+            <span class="stat-chip stat-unanswered">Chưa làm: <strong id="statUnanswered">0</strong></span>
+          </div>
+
+          <div class="result-quick-actions">
+            <button type="button" class="btn btn-secondary btn-xs" id="btnToggleAllExp">Mở tất cả lời giải</button>
+            <button type="button" class="btn btn-primary btn-xs" id="btnOpenReviewModal">Xem lời giải lớn</button>
+          </div>
+        </div>
+
+        <!-- Tiến độ & bộ lọc -->
+        <div class="progress-section">
+          <div class="progress-header">
+            <span class="progress-title" id="progressTitle">Phiếu trả lời</span>
+            <span class="progress-count" id="progressCount">0/30</span>
+          </div>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+          </div>
+          <div class="filter-bar" id="filterBar" role="tablist" aria-label="Lọc câu hỏi"></div>
+          <p class="sheet-legend" id="sheetLegend">
+            Nhấn <span class="legend-chip">☑</span> bật chọn nhiều · <span class="legend-chip">⚑</span> đánh dấu xem lại
+          </p>
+        </div>
+
+        <!-- Vùng cuộn phiếu câu hỏi (Đề 1 & Đề 2: danh sách hàng; Đề 3: lưới ô số 1-40) -->
+        <div class="answer-list" id="answerList"></div>
+
+        <!-- Hành động cuối phiếu -->
+        <div class="sheet-footer">
+          <button type="button" class="btn btn-primary btn-block" id="btnSubmitExam">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+              <polyline points="22 4 12 14.01 9 11.01"></polyline>
+            </svg>
+            <span>Nộp bài &amp; Chấm điểm</span>
+          </button>
+          <div class="footer-secondary-row">
+            <button type="button" class="btn btn-secondary btn-sm" id="btnCopyAnswers">Copy bài làm</button>
+            <button type="button" class="btn btn-danger-outline btn-sm" id="btnResetAll">Xóa làm lại</button>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- ================================================== -->
+  <!-- CHẾ ĐỘ 2: ÔN TẬP — ÔN ĐỀ 1 DẠNG ẢNH (2 CỘT)       -->
+  <!-- ================================================== -->
+  <main class="workspace" id="studyExam1Workspace" hidden>
+    <section class="exam-pane" aria-label="Ảnh đề 1 ôn tập">
+      <div class="study-img-banner">
+        <div>
+          <strong>Ôn tập Đề 1: MS Forms (30 câu ảnh)</strong>
+          <span>Không bấm giờ · Chọn đáp án kiểm tra ngay hoặc mở lời giải ở cột bên phải.</span>
+        </div>
+        <div class="mode-switch" role="group" aria-label="Chế độ xem ảnh ôn tập">
+          <button type="button" class="mode-btn active" id="btnStudyImgScroll" data-study-img-mode="scroll">Cuộn dọc</button>
+          <button type="button" class="mode-btn" id="btnStudyImgSingle" data-study-img-mode="single">Từng ảnh</button>
+        </div>
+      </div>
+
+      <div class="exam-toolbar" id="studySingleToolbar" hidden>
+        <div class="single-nav">
+          <button type="button" class="btn btn-secondary btn-sm" id="btnStudyPrevImg">← Trước</button>
+          <select id="studyPageSelect" class="page-select"></select>
+          <span class="page-total" id="studySingleCounter">/ 30</span>
+          <button type="button" class="btn btn-secondary btn-sm" id="btnStudyNextImg">Sau →</button>
+        </div>
+      </div>
+
+      <div id="studyScrollGallery" class="scroll-gallery"></div>
+      <div id="studySingleViewer" class="single-viewer" hidden>
+        <figure class="single-frame">
+          <div class="image-meta-bar">
+            <span class="image-badge" id="studySingleImgLabel">Ảnh 1 / 30</span>
+            <button type="button" class="icon-btn" id="btnStudySingleZoom">Phóng to</button>
+          </div>
+          <img id="studySingleImg" src="" alt="Ảnh đề 1 ôn tập" />
+        </figure>
+      </div>
+    </section>
+
+    <aside class="sheet-pane sheet-pane-study" aria-label="Phiếu ôn tập Đề 1">
+      <div class="sheet-card">
+        <div class="study-sheet-header">
+          <div>
+            <strong id="studyExam1Stats">Ôn tập Đề 1 · 0/30 câu</strong>
+            <p class="sheet-legend">Nhấn A/B/C/D để chấm ngay · Nhấn "Lời giải" để xem bất kỳ lúc nào</p>
+          </div>
+          <div class="study-sheet-btns">
+            <button type="button" class="btn btn-secondary btn-xs" id="btnStudyExam1RevealAll">Hiện tất cả Đ/A</button>
+            <button type="button" class="btn btn-danger-outline btn-xs" id="btnStudyExam1Reset">Đặt lại</button>
+          </div>
+        </div>
+        <div class="answer-list" id="studyExam1AnswerList"></div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- ================================================== -->
+  <!-- CHẾ ĐỘ 2: ÔN TẬP — TEXT (SLIDE / MOODLE / PDF)    -->
+  <!-- ================================================== -->
+  <main class="study-workspace" id="studyWorkspace" hidden>
+    <section class="study-dashboard">
+      <div class="study-dash-top">
+        <div>
+          <h2 id="studyDeckTitle">Ôn tập Slide (22 câu)</h2>
+          <p class="study-dash-sub" id="studyDeckSub">Chọn đáp án để kiểm tra ngay &amp; xem lời giải tức thì · Không giới hạn thời gian</p>
+        </div>
+        <div class="study-dash-actions">
+          <button type="button" class="btn btn-secondary btn-sm" id="btnStudyRevealPage" hidden>Hiện tất cả Đ/A trang này</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btnStudyShuffle">Trộn câu</button>
+          <button type="button" class="btn btn-danger-outline btn-sm" id="btnStudyReset">Đặt lại tiến độ</button>
+        </div>
+      </div>
+
+      <div class="study-stats-row">
+        <div class="study-progress-wrap">
+          <div class="study-progress-labels">
+            <span id="studyProgressText">Đã ôn: 0/22</span>
+            <span id="studyAccuracyText">Chính xác: 0%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill study-fill" id="studyProgressFill" style="width: 0%"></div>
+          </div>
+        </div>
+        <div class="study-stat-chips">
+          <span class="stat-chip stat-correct">Đúng: <strong id="studyStatCorrect">0</strong></span>
+          <span class="stat-chip stat-wrong">Sai: <strong id="studyStatWrong">0</strong></span>
+          <span class="stat-chip stat-unanswered">Chưa làm: <strong id="studyStatPending">22</strong></span>
+        </div>
+      </div>
+
+      <!-- Bộ lọc riêng cho Ngân hàng PDF (chương + tìm kiếm realtime) -->
+      <div class="pdf-controls-box" id="pdfControlsBox" hidden>
+        <div class="pdf-search-row">
+          <label class="search-input-wrap">
+            <span class="sr-only">Tìm kiếm câu hỏi PDF</span>
+            <input type="search" id="pdfSearchInput" class="search-input" placeholder="Tìm kiếm từ khóa trong câu hỏi hoặc đáp án (vd: FAT32, LRU, semaphore, DMA)..." />
+          </label>
+          <span class="pdf-match-count" id="pdfMatchCount">0 câu</span>
+        </div>
+        <div class="chapter-filter-bar" id="pdfChapterFilters" role="tablist" aria-label="Lọc theo chương PDF"></div>
+      </div>
+
+      <!-- Bộ lọc cho Slide & Moodle -->
+      <div class="study-filters-row" id="standardStudyFilters">
+        <div class="filter-bar" id="studyStatusFilters" role="tablist" aria-label="Lọc trạng thái ôn tập"></div>
+        <label class="study-topic-wrap">
+          <span class="sr-only">Lọc theo chủ đề</span>
+          <select id="studyTopicSelect" class="page-select study-topic-select">
+            <option value="all">Tất cả chủ đề</option>
+          </select>
+        </label>
+      </div>
+    </section>
+
+    <div id="studyLoadingState" class="state-box" hidden>
+      <div class="spinner" aria-hidden="true"></div>
+      <p>Đang tải bộ câu hỏi ôn tập...</p>
+    </div>
+
+    <div id="studyErrorState" class="state-box state-error" hidden>
+      <p id="studyErrorMessage">Không thể tải dữ liệu.</p>
+      <button type="button" class="btn btn-primary btn-sm" id="btnRetryStudy">Thử tải lại</button>
+    </div>
+
+    <!-- Thanh phân trang cho Ngân hàng PDF (20 câu/trang) -->
+    <div class="pagination-bar" id="pdfPaginationTop" hidden>
+      <button type="button" class="btn btn-secondary btn-sm" id="btnPdfPrevTop">← Trang trước</button>
+      <span class="pagination-info" id="pdfPageInfoTop">Trang 1 / 1</span>
+      <button type="button" class="btn btn-secondary btn-sm" id="btnPdfNextTop">Trang sau →</button>
+    </div>
+
+    <!-- Thanh điều hướng Flashcard (Slide / Moodle) -->
+    <div class="exam-toolbar" id="studyCardToolbar" hidden>
+      <div class="single-nav">
+        <button type="button" class="btn btn-secondary btn-sm" id="btnStudyPrev">← Câu trước</button>
+        <span class="study-card-counter" id="studyCardCounter">Câu 1 / 22</span>
+        <button type="button" class="btn btn-secondary btn-sm" id="btnStudyNext">Câu sau →</button>
+      </div>
+      <span class="keyboard-hint">Phím ← / → để chuyển câu</span>
+    </div>
+
+    <section class="study-question-list" id="studyQuestionList"></section>
+
+    <div class="pagination-bar" id="pdfPaginationBottom" hidden>
+      <button type="button" class="btn btn-secondary btn-sm" id="btnPdfPrevBottom">← Trang trước</button>
+      <span class="pagination-info" id="pdfPageInfoBottom">Trang 1 / 1</span>
+      <button type="button" class="btn btn-secondary btn-sm" id="btnPdfNextBottom">Trang sau →</button>
+    </div>
+  </main>
+
+  <!-- Nút mở drawer trên Mobile (chỉ hiện ở chế độ Thi thử) -->
+  <button type="button" class="mobile-fab" id="btnOpenDrawer" aria-label="Mở phiếu làm bài">
+    <span class="fab-main" id="fabLabel">Phiếu đáp án</span>
+    <span class="fab-meta">
+      <span id="fabProgress">0/30</span>
+      <span>·</span>
+      <span id="fabTimer">45:00</span>
+    </span>
+  </button>
+
+  <!-- Nút cuộn lên đầu trang -->
+  <button type="button" class="scroll-top-btn" id="btnScrollTop" title="Lên đầu trang" aria-label="Lên đầu trang" hidden>
+    ↑
+  </button>
+
+  <!-- Lightbox phóng to ảnh -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Xem ảnh phóng to" hidden>
+    <div class="lightbox-toolbar">
+      <span class="lightbox-title" id="lightboxTitle">Ảnh 1 / 30</span>
+      <div class="lightbox-actions">
+        <button type="button" class="lb-btn" id="btnLbPrev" title="Ảnh trước (←)">←</button>
+        <button type="button" class="lb-btn" id="btnLbNext" title="Ảnh sau (→)">→</button>
+        <button type="button" class="lb-btn" id="btnLbZoomOut" title="Thu nhỏ">−</button>
+        <span class="lb-zoom-level" id="lbZoomLevel">100%</span>
+        <button type="button" class="lb-btn" id="btnLbZoomIn" title="Phóng to">+</button>
+        <button type="button" class="lb-btn" id="btnLbReset" title="Đặt lại tỉ lệ">1:1</button>
+        <button type="button" class="lb-btn lb-close" id="btnLbClose" title="Đóng (Esc)">✕</button>
+      </div>
+    </div>
+    <div class="lightbox-stage" id="lightboxStage">
+      <img id="lightboxImage" src="" alt="Ảnh phóng to" />
+    </div>
+  </div>
+
+  <!-- Modal xem toàn bộ lời giải chi tiết (Thi thử sau khi nộp) -->
+  <div class="modal-overlay" id="reviewModal" role="dialog" aria-modal="true" aria-labelledby="reviewModalTitle" hidden>
+    <div class="review-modal-card">
+      <div class="review-modal-header">
+        <div>
+          <h2 id="reviewModalTitle">Chi tiết bài làm &amp; Lời giải</h2>
+          <p class="review-modal-sub" id="reviewModalSub">Tổng điểm: 0/30</p>
+        </div>
+        <button type="button" class="icon-btn" id="btnCloseReviewModal" aria-label="Đóng cửa sổ lời giải">✕ Đóng</button>
+      </div>
+      <div class="review-modal-filters" id="reviewModalFilters" role="tablist" aria-label="Lọc lời giải"></div>
+      <div class="review-modal-body" id="reviewModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast thông báo -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

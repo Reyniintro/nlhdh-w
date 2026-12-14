@@ -1,0 +1,382 @@
+[
+  {
+    "id": 1,
+    "inScope": true,
+    "topic": "Ch6 - Hệ thống File",
+    "multi": false,
+    "question": "Phát biểu nào sau đây là đúng?\n(1) UNIX cung cấp 3 loại quyền: Đọc, Ghi, Thực thi.\n(2) UNIX cung cấp 3 bộ quyền: Quyền cho chủ sở hữu, Quyền cho nhóm, Quyền cho người khác (others).",
+    "options": { "A": "Cả (1) và (2) đều sai", "B": "Chỉ (1) đúng", "C": "Cả (1) và (2) đều đúng", "D": "Chỉ (2) đúng" },
+    "correct": ["C"],
+    "explanation": "UNIX dùng 9 bit quyền chia thành 3 nhóm (Owner, Group, Others), mỗi nhóm có 3 quyền r (đọc), w (ghi), x (thực thi). Cả (1) và (2) đều đúng."
+  },
+  {
+    "id": 2,
+    "inScope": true,
+    "topic": "Ch5 - Lập lịch đĩa (C-SCAN)",
+    "multi": false,
+    "question": "Giả sử đầu đọc/ghi hiện tại đang ở vị trí 50 trên đĩa có 200 cylinder (từ 0 đến 199). Các yêu cầu đọc ghi lần lượt là: 82, 170, 43, 140, 24, 16. Sử dụng thuật toán C-SCAN, tính tổng khoảng cách di chuyển của đầu đọc/ghi (đầu đọc/ghi di chuyển từ trái sang phải).",
+    "options": { "A": "188", "B": "391", "C": "274", "D": "468" },
+    "correct": ["B"],
+    "explanation": "Đi sang phải đến biên cuối 199: |199 - 50| = 149. Quay về đầu 0: 199. Tiếp tục đi sang phải đến 43 (qua 16, 24, 43): 43. Tổng = 149 + 199 + 43 = 391."
+  },
+  {
+    "id": 3,
+    "inScope": true,
+    "topic": "Ch4 - Thay thế trang (Optimal)",
+    "multi": false,
+    "question": "Một bộ nhớ có 3 khung trang, hỏi có bao nhiêu lần lỗi trang xảy ra với chiến lược thay thế trang Tối ưu (Optimal) và dãy truy nhập vào các trang nhớ theo thứ tự: 2 5 2 7 3 6 4 6 5 4 2 3 1",
+    "options": { "A": "8", "B": "10", "C": "9", "D": "7" },
+    "correct": ["C"],
+    "explanation": "Mô phỏng Optimal (3 frame): 2(F1), 5(F2), 2(Hit), 7(F3), 3 thay 7(F4), 6 thay 3(F5), 4 thay 2(F6), 6(Hit), 5(Hit), 4(Hit), 2(F7), 3(F8), 1(F9). Tổng = 9 lỗi trang."
+  },
+  {
+    "id": 4,
+    "inScope": true,
+    "topic": "Ch5 - Lập lịch đĩa (SCAN)",
+    "multi": false,
+    "question": "Hàng đợi đĩa với các yêu cầu cho các khối I/O trên các cylinders theo thứ tự: 98, 183, 37, 122, 14, 124, 65, 67. Giả sử đầu đọc đĩa ban đầu ở cylinder 53. Hãy xác định thứ tự xử lý các cylinders sử dụng thuật toán SCAN.",
+    "options": {
+      "A": "53, 65, 67, 98, 122, 124, 183, 37, 14",
+      "B": "53, 98, 183, 37, 122, 14, 124, 65, 67",
+      "C": "53, 65, 67, 98, 183, 37, 122, 14, 124",
+      "D": "53, 37, 14, 65, 67, 98, 122, 124, 183"
+    },
+    "correct": ["D"],
+    "explanation": "Theo ví dụ chuẩn giáo trình Silberschatz, đầu đọc đang đi về phía 0: 53 -> 37 -> 14 -> (chạm biên 0 quay đầu) -> 65 -> 67 -> 98 -> 122 -> 124 -> 183 (Đáp án D). (Lưu ý: nếu đề cho chiều đi tăng trước sẽ là A)."
+  },
+  {
+    "id": 5,
+    "inScope": false,
+    "topic": "Ngoài phạm vi (Đầu Ch2 - Lập lịch CPU)",
+    "multi": false,
+    "question": "Một tiến trình có thể bị trì hoãn vô thời hạn (starvation) trong thuật toán lập lịch nào sau đây?",
+    "options": { "A": "First-Come, First-Served (FCFS)", "B": "Multilevel Queue Scheduling", "C": "Priority Scheduling", "D": "Round Robin (RR)" },
+    "correct": ["C"],
+    "explanation": "Trong Priority Scheduling, tiến trình có độ ưu tiên thấp có thể bị chờ vô thời hạn nếu liên tục có tiến trình ưu tiên cao hơn xuất hiện (khắc phục bằng kỹ thuật Aging)."
+  },
+  {
+    "id": 6,
+    "inScope": false,
+    "topic": "Ngoài phạm vi (Ch1 - System Calls)",
+    "multi": false,
+    "question": "Để truy cập các dịch vụ của hệ điều hành, giao diện được cung cấp bởi:",
+    "options": { "A": "Thư viện (Library)", "B": "Các lệnh hệ thống (System calls)", "C": "Giao diện lập trình ứng dụng (API)", "D": "Các lệnh hợp ngữ (Assembly instructions)" },
+    "correct": ["B"],
+    "explanation": "System calls cung cấp giao diện chính thức để chương trình người dùng yêu cầu dịch vụ từ nhân hệ điều hành."
+  },
+  {
+    "id": 7,
+    "inScope": true,
+    "topic": "Ch4 - Quản lý bộ nhớ (TLB)",
+    "multi": false,
+    "question": "Xem xét bảng TLB sau. Điều gì sẽ xảy ra nếu lệnh cố gắng ghi (write) vào số trang ảo thứ 25?",
+    "table": {
+      "headers": ["Valid", "Virtual page", "Modified", "Protection", "Page frame number"],
+      "rows": [
+        ["1", "144", "1", "RW", "35"],
+        ["1", "25", "0", "R X", "45"],
+        ["1", "130", "1", "RW", "52"],
+        ["1", "129", "1", "RW", "55"],
+        ["1", "29", "0", "R X", "44"],
+        ["1", "30", "0", "R X", "33"],
+        ["1", "890", "1", "RW", "75"],
+        ["1", "891", "1", "RW", "15"]
+      ]
+    },
+    "options": { "A": "Khung trang 45 sẽ bị sửa đổi", "B": "Một lỗi bảo vệ được tạo ra", "C": "Khung trang 45 sẽ được tham chiếu", "D": "Một lỗi trang xảy ra" },
+    "correct": ["B"],
+    "explanation": "Trang ảo 25 có Valid = 1 (đã có trong RAM) nhưng Protection = R X (không có quyền ghi W) => lệnh ghi sinh ra lỗi bảo vệ (protection fault)."
+  },
+  {
+    "id": 8,
+    "inScope": true,
+    "topic": "Ch5 - Lập lịch đĩa (SSF)",
+    "multi": false,
+    "question": "Một hàng đợi đĩa có các yêu cầu truy cập I/O vào các cylinder theo thứ tự: 10, 22, 20, 2, 40, 38. Giả sử đầu đọc đĩa ban đầu ở cylinder 18. Tổng số cylinder mà đầu đọc di chuyển theo thuật toán SSF (Shortest Seek First) là bao nhiêu?",
+    "options": { "A": "64", "B": "62", "C": "80", "D": "84" },
+    "correct": ["B"],
+    "explanation": "Thứ tự SSF: 18 -> 20 (2) -> 22 (2) -> 10 (12) -> 2 (8) -> 38 (36) -> 40 (2). Tổng = 2 + 2 + 12 + 8 + 36 + 2 = 62."
+  },
+  {
+    "id": 9,
+    "inScope": true,
+    "topic": "Ch6 - Cấu trúc Hệ thống File",
+    "multi": false,
+    "question": "Những thành phần nào sau đây không nằm trong cấu trúc phân lớp hệ thống file?",
+    "options": { "A": "I/O control", "B": "Timestamps và user identification", "C": "Hệ thống file logic", "D": "Module tổ chức file" },
+    "correct": ["B"],
+    "explanation": "Cấu trúc phân lớp hệ thống file gồm: Logical file system -> File-organization module -> Basic file system -> I/O control -> Devices. 'Timestamps và user identification' là thuộc tính của file, không phải lớp cấu trúc."
+  },
+  {
+    "id": 10,
+    "inScope": false,
+    "topic": "Ngoài phạm vi (Đầu Ch2 - Lập lịch CPU)",
+    "multi": false,
+    "question": "Cho bảng tiến trình sau. Hệ thống sử dụng phương pháp lập lịch theo độ ưu tiên không độc quyền (preemptive). Phương án nào là thời điểm thực thi xong tất cả các tiến trình?",
+    "table": {
+      "headers": ["Tiến trình", "Thời điểm vào (ms)", "Thời gian thực thi (ms)", "Độ ưu tiên"],
+      "rows": [
+        ["P1", "1", "4", "2"],
+        ["P2", "3", "8", "4"],
+        ["P3", "6", "6", "3"],
+        ["P4", "4", "3", "1"]
+      ]
+    },
+    "options": { "A": "19", "B": "20", "C": "21", "D": "22" },
+    "correct": ["D"],
+    "explanation": "Tiến trình đầu tiên (P1) vào tại t = 1 và CPU chạy liên tục không rảnh cho đến hết. Tổng burst = 4 + 8 + 6 + 3 = 21 ms => Thời điểm hoàn tất = 1 + 21 = 22 ms."
+  },
+  {
+    "id": 11,
+    "inScope": true,
+    "topic": "Ch5 - So sánh Lập lịch đĩa",
+    "multi": false,
+    "question": "Giả sử đầu đọc/ghi hiện tại đang ở vị trí 50 trên đĩa có 200 cylinder (từ 0 đến 199). Các yêu cầu đọc ghi lần lượt là: 82, 170, 43, 140, 24, 16. Sử dụng thuật toán lập lịch I/O nào sẽ cho tổng khoảng cách di chuyển ngắn nhất (đầu đọc di chuyển từ trái sang phải)?",
+    "options": { "A": "C-SCAN", "B": "SSTF", "C": "SCAN", "D": "FCFS" },
+    "correct": ["B"],
+    "explanation": "So sánh tổng quãng đường: SSTF = 188 (50->43->24->16->82->140->170), SCAN = 332, C-SCAN = 391, FCFS = 468 => SSTF ngắn nhất."
+  },
+  {
+    "id": 12,
+    "inScope": true,
+    "topic": "Ch5 - Phần cứng Vào/Ra",
+    "multi": false,
+    "question": "Khi thiết bị A có một cáp kết nối vào thiết bị B, thiết bị B có một cáp kết nối vào thiết bị C, và thiết bị C kết nối vào một cổng trên máy tính, cách sắp xếp này được gọi là ________.",
+    "options": { "A": "chuỗi liên kết (daisy chain)", "B": "cáp (cable)", "C": "cổng (port)", "D": "đường truyền (bus)" },
+    "correct": ["A"],
+    "explanation": "Kết nối nối tiếp thiết bị này vào thiết bị kia thành chuỗi gọi là daisy chain."
+  },
+  {
+    "id": 13,
+    "inScope": true,
+    "topic": "Cụm 1 - Đồng bộ hóa",
+    "multi": false,
+    "question": "Vùng găng (critical section) là đoạn chương trình ________.",
+    "options": { "A": "chạy trong khoảng thời gian nhất định", "B": "truy cập tài nguyên được chia sẻ", "C": "sử dụng semaphore", "D": "tránh deadlock" },
+    "correct": ["B"],
+    "explanation": "Vùng găng (đoạn găng) là đoạn mã mà tiến trình truy cập và thao tác trên dữ liệu/tài nguyên dùng chung."
+  },
+  {
+    "id": 14,
+    "inScope": false,
+    "topic": "Ngoài phạm vi (Ch1/Ch2 - Linux)",
+    "multi": false,
+    "question": "Trong Linux, lệnh nào hiển thị cây tiến trình?",
+    "options": { "A": "pstree", "B": "more", "C": "ps", "D": "ls" },
+    "correct": ["A"],
+    "explanation": "Lệnh `pstree` hiển thị danh sách các tiến trình đang chạy dưới dạng cấu trúc cây cha–con."
+  },
+  {
+    "id": 15,
+    "inScope": true,
+    "topic": "Ch4 - Thay thế trang (LRU)",
+    "multi": false,
+    "question": "Một bộ nhớ có 3 khung trang, hỏi có bao nhiêu lần lỗi trang xảy ra với chiến lược thay thế trang LRU và dãy truy nhập: 2 5 2 7 3 6 4 6 5 4 2 3 1 7",
+    "options": { "A": "10", "B": "12", "C": "13", "D": "11" },
+    "correct": ["D"],
+    "explanation": "Mô phỏng LRU (3 frame): 2(F1), 5(F2), 2(H), 7(F3), 3 thay 5(F4), 6 thay 2(F5), 4 thay 7(F6), 6(H), 5 thay 3(F7), 4(H), 2 thay 6(F8), 3 thay 5(F9), 1 thay 4(F10), 7 thay 2(F11). Tổng = 11."
+  },
+  {
+    "id": 16,
+    "inScope": true,
+    "topic": "Ch5 - Lập lịch đĩa (FCFS)",
+    "multi": false,
+    "question": "Hàng đợi đĩa với các yêu cầu trên các cylinders theo thứ tự: 98, 183, 37, 122, 14, 124, 65, 67. Đầu đọc ban đầu ở cylinder 53. Xác định thứ tự xử lý theo FCFS.",
+    "options": {
+      "A": "53, 65, 67, 98, 122, 124, 183, 37, 14",
+      "B": "53, 65, 67, 98, 183, 37, 122, 14, 124",
+      "C": "53, 37, 14, 65, 67, 98, 122, 124, 183",
+      "D": "53, 98, 183, 37, 122, 14, 124, 65, 67"
+    },
+    "correct": ["D"],
+    "explanation": "FCFS phục vụ đúng thứ tự yêu cầu đến hàng đợi: xuất phát 53 rồi giữ nguyên dãy 98, 183, 37, 122, 14, 124, 65, 67."
+  },
+  {
+    "id": 17,
+    "inScope": true,
+    "topic": "Ch6 - Phân quyền UNIX",
+    "multi": false,
+    "question": "Trong UNIX, các file được bảo vệ bằng 9 bit quyền. Phát biểu nào sau đây là đúng?\n(1) Chế độ 641 (hệ bát phân) có nghĩa là chủ sở hữu có thể đọc và ghi file, các thành viên trong nhóm có thể đọc file và người dùng khác có thể thực thi.\n(2) Chế độ 100 (hệ bát phân) cho phép chủ sở hữu thực thi file nhưng cấm mọi quyền truy cập khác.",
+    "options": { "A": "Chỉ (1) đúng", "B": "Cả (1) và (2) đều đúng", "C": "Chỉ (2) đúng", "D": "Cả (1) và (2) đều sai" },
+    "correct": ["B"],
+    "explanation": "641 = 110 100 001 (rw- r-- --x); 100 = 001 000 000 (--x --- ---). Cả hai phát biểu đều đúng."
+  },
+  {
+    "id": 18,
+    "inScope": true,
+    "topic": "Ch4 - Copy-on-write",
+    "multi": false,
+    "question": "Kỹ thuật Copy-on-write (COW) là gì trong quản lý bộ nhớ?",
+    "options": {
+      "A": "Một kỹ thuật trì hoãn việc sao chép trang bộ nhớ cho đến khi có thay đổi xảy ra",
+      "B": "Một kỹ thuật thay đổi cấu trúc dữ liệu của tiến trình khi chuyển đổi ngữ cảnh",
+      "C": "Một kỹ thuật ghi dữ liệu trực tiếp vào bộ nhớ chính mà không cần sao chép",
+      "D": "Một kỹ thuật chia sẻ tài nguyên giữa các tiến trình để giảm kích thước bộ nhớ"
+    },
+    "correct": ["A"],
+    "explanation": "COW cho phép tiến trình cha và con dùng chung các trang bộ nhớ sau fork(); hệ điều hành chỉ tạo bản sao trang riêng khi một bên thực hiện thao tác ghi (sửa đổi)."
+  },
+  {
+    "id": 19,
+    "inScope": false,
+    "topic": "Ngoài phạm vi (Đầu Ch2 - Tiến trình)",
+    "multi": false,
+    "question": "Câu nào sau đây là không chính xác?",
+    "options": {
+      "A": "(1) Tiến trình là một chương trình đang ở trong bộ nhớ",
+      "B": "(2) Các tiến trình có thể liên lạc với nhau không thông qua hệ điều hành",
+      "C": "(3) Tiến trình tự quyết định thời điểm cần dừng hoạt động đang xử lí để phục vụ tiến trình khác",
+      "D": "Cả (1) và (2) đều sai"
+    },
+    "correct": ["C"],
+    "explanation": "Bộ điều phối của Hệ điều hành quyết định thời điểm tạm dừng/chuyển đổi tiến trình (trong hệ đa nhiệm độc quyền/không độc quyền), tiến trình không tự quyết định nhường CPU tùy ý."
+  },
+  {
+    "id": 20,
+    "inScope": true,
+    "topic": "Ch4 - Thay thế trang",
+    "multi": false,
+    "question": "Thuật toán thay thế trang nào khó có thể triển khai thực tế, chỉ dùng để so sánh học thuật?",
+    "options": { "A": "Thuật toán tối ưu Optimal", "B": "Thuật toán FIFO", "C": "Thuật toán xấp xỉ LRU", "D": "Thuật toán LRU" },
+    "correct": ["A"],
+    "explanation": "Optimal yêu cầu biết trước chuỗi tham chiếu trang trong tương lai nên không thể cài đặt thực tế, chỉ dùng làm chuẩn đối chiếu hiệu năng."
+  },
+  {
+    "id": 21,
+    "inScope": true,
+    "topic": "Ch5 - Lập lịch đĩa (SSF)",
+    "multi": false,
+    "question": "Hàng đợi đĩa với các yêu cầu trên các cylinders theo thứ tự: 10, 22, 20, 2, 40, 6, 38. Đầu đọc ban đầu ở cylinder 9. Xác định thứ tự xử lý theo SSF (Shortest Seek First).",
+    "options": {
+      "A": "9, 6, 2, 10, 20, 22, 38, 40",
+      "B": "9, 6, 10, 2, 20, 22, 38, 40",
+      "C": "9, 10, 20, 22, 38, 40, 6, 2",
+      "D": "9, 10, 6, 2, 20, 22, 38, 40"
+    },
+    "correct": ["D"],
+    "explanation": "Từ 9: gần nhất là 10 (1) -> từ 10 gần nhất là 6 (4) -> 2 (4) -> 20 (18) -> 22 (2) -> 38 (16) -> 40 (2)."
+  },
+  {
+    "id": 22,
+    "inScope": false,
+    "topic": "Ngoài phạm vi (Ch1 - System Calls)",
+    "multi": false,
+    "question": "Hệ điều hành và tiến trình giao tiếp với nhau thông qua:",
+    "options": { "A": "Giao diện", "B": "Máy ảo", "C": "Dịch vụ", "D": "Lời gọi hệ thống" },
+    "correct": ["D"],
+    "explanation": "Tiến trình giao tiếp với nhân hệ điều hành thông qua các lời gọi hệ thống (System Calls)."
+  },
+  {
+    "id": 23,
+    "inScope": false,
+    "topic": "Ngoài phạm vi (Đầu Ch2 - Lập lịch CPU)",
+    "multi": false,
+    "question": "Cho bảng tiến trình sau (số nhỏ ưu tiên cao hơn). Hệ thống sử dụng phương pháp lập lịch theo độ ưu tiên độc quyền (non-preemptive). Thời gian chờ trung bình của các tiến trình là bao nhiêu?",
+    "table": {
+      "headers": ["Tiến trình", "Thời điểm vào (ms)", "Thời gian thực thi (ms)", "Độ ưu tiên"],
+      "rows": [
+        ["P1", "1", "4", "2"],
+        ["P2", "3", "8", "4"],
+        ["P3", "6", "6", "3"],
+        ["P4", "4", "3", "1"]
+      ]
+    },
+    "options": { "A": "3.5", "B": "4", "C": "Đáp án khác", "D": "3" },
+    "correct": ["A"],
+    "explanation": "P1 chạy [1..5] (chờ 0); tại t=5 có P2(prio 4) và P4(prio 1) -> P4 chạy [5..8] (chờ 5-4=1); tại t=8 có P2(4) và P3(3) -> P3 chạy [8..14] (chờ 8-6=2); P2 chạy [14..22] (chờ 14-3=11). Trung bình = (0+1+2+11)/4 = 3.5 ms."
+  },
+  {
+    "id": 24,
+    "inScope": false,
+    "topic": "Ngoài phạm vi (Đầu Ch2 - Tiến trình)",
+    "multi": false,
+    "question": "Trong hệ điều hành UNIX, khi một tiến trình tạo một tiến trình mới bằng lệnh fork() thì tài nguyên nào sau đây được chia sẻ giữa tiến trình con và tiến trình cha?",
+    "options": { "A": "Phân đoạn bộ nhớ chia sẻ", "B": "Bộ nhớ Heap", "C": "Cả Bộ nhớ Heap và ngăn xếp Stack", "D": "Ngăn xếp Stack" },
+    "correct": ["A"],
+    "explanation": "Sau fork(), tiến trình con có bản sao không gian địa chỉ riêng (Heap, Stack độc lập), chỉ các phân đoạn bộ nhớ chia sẻ (shared memory segments) mới dùng chung."
+  },
+  {
+    "id": 25,
+    "inScope": false,
+    "topic": "Ngoài phạm vi (Đầu Ch2 - Trạng thái TT)",
+    "multi": false,
+    "question": "Trong các chuyển trạng thái của tiến trình sau đây, chuyển trạng thái nào là KHÔNG hợp lệ?",
+    "options": { "A": "ready -> running", "B": "running -> ready", "C": "blocked -> running", "D": "blocked -> ready" },
+    "correct": ["C"],
+    "explanation": "Tiến trình từ trạng thái Blocked khi sự kiện hoàn tất phải chuyển về hàng đợi Ready trước, không thể nhảy thẳng sang Running."
+  },
+  {
+    "id": 26,
+    "inScope": true,
+    "topic": "Ch6 - Thuộc tính File",
+    "multi": false,
+    "question": "Những thành phần nào sau đây KHÔNG phải là thuộc tính của file?",
+    "options": { "A": "Location, Size, Protection", "B": "Relative access", "C": "Timestamps và user identification", "D": "Name, Identifier, Type" },
+    "correct": ["B"],
+    "explanation": "Relative access là phương thức truy cập file, không phải thuộc tính lưu trong siêu dữ liệu của file."
+  },
+  {
+    "id": 27,
+    "inScope": true,
+    "topic": "Ch4 - Bộ nhớ & Deadlock",
+    "multi": false,
+    "question": "Một hệ điều hành chạy 3 tiến trình người dùng, mỗi tiến trình yêu cầu 2 page bộ nhớ. Vậy số lượng frame trống tối thiểu là bao nhiêu để không bao giờ xảy ra tình trạng deadlock?",
+    "options": { "A": "3", "B": "5", "C": "4", "D": "6" },
+    "correct": ["C"],
+    "explanation": "Công thức chống deadlock: N * (M - 1) + 1 = 3 * (2 - 1) + 1 = 4 frame (đảm bảo luôn có ít nhất 1 tiến trình đủ 2 page để chạy xong và trả tài nguyên)."
+  },
+  {
+    "id": 28,
+    "inScope": false,
+    "topic": "Ngoài phạm vi (Đầu Ch2 - Lập lịch CPU)",
+    "multi": false,
+    "question": "Cho 5 tiến trình như bảng sau. Nếu chính sách lập lịch CPU là FCFS, thời gian chờ trung bình sẽ là bao nhiêu?",
+    "table": {
+      "headers": ["Process", "Arrival Time (ms)", "CPU Time Needed (ms)", "Priority"],
+      "rows": [
+        ["P1", "0", "10", "5"],
+        ["P2", "0", "5", "2"],
+        ["P3", "2", "3", "1"],
+        ["P4", "5", "20", "4"],
+        ["P5", "10", "2", "3"]
+      ]
+    },
+    "options": { "A": "10ms", "B": "6ms", "C": "12.8ms", "D": "8ms" },
+    "correct": ["C"],
+    "explanation": "FCFS: P1[0..10] chờ 0; P2[10..15] chờ 10; P3[15..18] chờ 13; P4[18..38] chờ 13; P5[38..40] chờ 28. Trung bình = (0+10+13+13+28)/5 = 64/5 = 12.8 ms."
+  },
+  {
+    "id": 29,
+    "inScope": false,
+    "topic": "Ngoài phạm vi (Ch1 - Khái niệm HĐH)",
+    "multi": false,
+    "question": "Hai chức năng chính của hệ điều hành là gì?",
+    "options": {
+      "A": "Máy mở rộng và Quản lý tài nguyên",
+      "B": "Quản lý tiến trình và Quản lý bộ nhớ chính",
+      "C": "Quản lý tiến trình và Quản lý tài nguyên",
+      "D": "Máy mở rộng và Quản lý tiến trình"
+    },
+    "correct": ["A"],
+    "explanation": "Theo giáo trình Tanenbaum (Chương 1), hai vai trò chính của HĐH là cung cấp một Máy mở rộng (Extended Machine) và Quản lý tài nguyên (Resource Manager)."
+  },
+  {
+    "id": 30,
+    "inScope": true,
+    "topic": "Ch4 - Ánh xạ bảng trang 1 mức",
+    "multi": false,
+    "question": "Cho bảng trang 1 mức (16 bit địa chỉ ảo, 15 bit địa chỉ vật lý). Địa chỉ vật lý nào mà MMU sẽ ánh xạ với địa chỉ ảo 0001 0000 0000 0100?",
+    "table": {
+      "headers": ["Virtual page", "Page frame number", "P/A"],
+      "rows": [
+        ["0", "010", "1"], ["1", "011", "1"], ["2", "100", "1"], ["3", "000", "0"],
+        ["4", "000", "0"], ["5", "000", "0"], ["6", "001", "1"], ["7", "000", "1"],
+        ["8", "101", "1"], ["9", "000", "0"], ["10", "000", "0"], ["11", "110", "1"],
+        ["12", "000", "0"], ["13", "000", "0"], ["14", "000", "0"], ["15", "111", "1"]
+      ]
+    },
+    "options": { "A": "Lỗi trang", "B": "011 0000 0000 0100", "C": "100 0000 0000 0100", "D": "110 0000 0000 0000" },
+    "correct": ["B"],
+    "explanation": "4 bit đầu 0001 = trang ảo 1. Tra bảng trang tại dòng 1: P/A = 1 (có trong RAM), Page frame = 011. Ghép với 12 bit offset (0000 0000 0100) => 011 0000 0000 0100."
+  }
+]

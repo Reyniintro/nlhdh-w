@@ -1,0 +1,212 @@
+{
+  "1": {
+    "correct": ["B"],
+    "multi": false,
+    "inScope": true,
+    "topic": "Ch6 - Hệ thống File",
+    "explanation": "FAT32 có 2^32 mục địa chỉ block (theo chuẩn bài giảng). Với kích thước block = 4KB = 2^12 bytes => Dung lượng tối đa = 2^32 * 2^12 = 2^44 bytes = 16 TB (Đáp án B)."
+  },
+  "2": {
+    "correct": ["D"],
+    "multi": false,
+    "inScope": false,
+    "topic": "Ngoài phạm vi (Đầu Ch2 - Lập lịch CPU)",
+    "explanation": "Thuật toán SJF (Shortest Job First) cho thời gian chờ trung bình nhỏ nhất bằng cách chạy tiến trình có CPU burst ngắn nhất trước => Thứ tự tăng dần: 5, 6, 8, 10, 15 (Đáp án D)."
+  },
+  "3": {
+    "correct": ["C"],
+    "multi": false,
+    "inScope": true,
+    "topic": "Ch4 - Quản lý bộ nhớ (TLB)",
+    "explanation": "Tra bảng TLB tại Virtual page 25: bit Valid = 1 (đã nạp trong RAM, không lỗi trang), nhưng cột Protection = R X (chỉ cho Đọc và Thực thi, KHÔNG có quyền Ghi W). Lệnh write sẽ sinh ra lỗi bảo vệ trang (Đáp án C)."
+  },
+  "4": {
+    "correct": ["B"],
+    "multi": false,
+    "inScope": true,
+    "topic": "Ch4 - Bảng trang 2 mức",
+    "explanation": "Số bit offset = 32 - 9 - 10 = 13 bits => Kích thước 1 trang = 2^13 bytes = 8 KB (Đáp án B)."
+  },
+  "5": {
+    "correct": ["A", "D"],
+    "multi": true,
+    "inScope": true,
+    "topic": "Ch6 - Hệ thống File",
+    "explanation": "Chọn nhiều đáp án: Magic number nằm ở đầu header file thực thi nhằm xác định đây là file có thể thực thi (A) và ngăn chặn việc thực thi ngẫu nhiên tệp không ở định dạng này (D)."
+  },
+  "6": {
+    "correct": ["C"],
+    "multi": false,
+    "inScope": true,
+    "topic": "Ch5 - Vào/Ra & Đĩa",
+    "explanation": "16 heads = 16 mặt đĩa (sides), mỗi mặt 32768 = 2^15 sectors, mặc định 512 bytes (2^9) / sector. Dung lượng = 2^4 * 2^15 * 2^9 = 2^28 bytes = 256 MB (Đáp án C)."
+  },
+  "7": {
+    "correct": ["C"],
+    "multi": false,
+    "inScope": true,
+    "topic": "Ch5 - Vào/Ra (DMA)",
+    "explanation": "DMA cho phép bộ điều khiển thiết bị truyền dữ liệu trực tiếp với RAM mà không cần CPU can thiệp từng byte, giúp giảm tải cho CPU khi gặp yêu cầu Vào/Ra (Đáp án C)."
+  },
+  "8": {
+    "correct": ["D"],
+    "multi": false,
+    "inScope": false,
+    "topic": "Ngoài phạm vi (Ch1 - System Call)",
+    "explanation": "Trình tự gọi System Call: Đưa tham số vào stack (2) -> Ngắt chuyển sang chế độ kernel (3) -> Xác định và thực thi system call (1) -> Hoàn tất, chuyển về chế độ user (4) -> Trả điều khiển lại cho tiến trình (5) => 2, 3, 1, 4, 5 (Đáp án D)."
+  },
+  "9": {
+    "correct": ["A"],
+    "multi": false,
+    "inScope": true,
+    "topic": "Ch5 - Tính dung lượng HDD",
+    "explanation": "Dung lượng = 65536 * 16 * 63 * 512 bytes = 2^16 * 2^4 * 63 * 2^9 = 63 * 2^29 bytes. Chia cho 1 GB nhị phân (2^30 bytes) = 63 / 2 = 31.5 GB (Đáp án A)."
+  },
+  "10": {
+    "correct": ["B"],
+    "multi": false,
+    "inScope": true,
+    "topic": "Ch4 - Tách địa chỉ Hex 2 mức",
+    "explanation": "32 bits chia thành: 10 bits PT1 | 10 bits PT2 | 12 bits offset. Đổi 0x00801005 sang nhị phân 32-bit: 00000000 10 | 000000 0001 | 0000 0000 0101 => PT1 = 2, PT2 = 1, offset = 5 (Đáp án B)."
+  },
+  "11": {
+    "correct": ["B"],
+    "multi": false,
+    "inScope": false,
+    "topic": "Ngoài phạm vi (Ch1 - Linux)",
+    "explanation": "Shell là trình thông dịch dòng lệnh giao tiếp giữa người dùng và nhân hệ điều hành Linux (Đáp án B)."
+  },
+  "12": {
+    "correct": ["C"],
+    "multi": false,
+    "inScope": true,
+    "topic": "Ch5 - Vào/Ra & Đĩa mềm",
+    "explanation": "Lệnh RECALIBRATE của bộ điều khiển đĩa mềm dùng để kéo cánh tay đọc ra ngoài cùng và đặt lại vị trí cylinder về 0 (Đáp án C)."
+  },
+  "13": {
+    "correct": ["D"],
+    "multi": false,
+    "inScope": true,
+    "topic": "Ch5 - 4 lớp phần mềm I/O",
+    "explanation": "Lớp Phần mềm độc lập với thiết bị (Device-Independent I/O Software) chịu trách nhiệm đặt tên đồng nhất, bảo vệ và kiểm tra quyền truy cập thiết bị của user (Đáp án D)."
+  },
+  "14": {
+    "correct": ["B", "D"],
+    "multi": true,
+    "inScope": true,
+    "topic": "Ch5 - Thiết bị Block",
+    "explanation": "Chọn nhiều đáp án: Thiết bị block lưu thông tin theo khối kích thước cố định (512B – 32768B) (B) và có thể đọc/ghi độc lập từng block (D). Lưu theo dãy ký tự là đặc điểm của thiết bị character."
+  },
+  "15": {
+    "correct": ["D"],
+    "multi": false,
+    "inScope": true,
+    "topic": "Ch4 - Ánh xạ bảng trang 1 mức",
+    "explanation": "Địa chỉ ảo 16-bit = 4 bit số trang (0110 = trang 6) + 12 bit offset (0000 0000 0100). Tra bảng tại Virtual page 6: P/A = 1 (có trong RAM), Frame = 001. Ghép lại được địa chỉ vật lý 15-bit: 001 0000 0000 0100 (Đáp án D)."
+  },
+  "16": {
+    "correct": ["A"],
+    "multi": false,
+    "inScope": true,
+    "topic": "Ch5 - Đổi CHS đĩa mềm",
+    "explanation": "Đáp án chuẩn theo ngân hàng đề trường là 293 (Đáp án A: (15+1)*18 + 5 = 293). Lưu ý: theo công thức LBA chuẩn của đĩa 2 mặt (HPC=2) là (C*2 + H)*18 + (S-1) = 544, nhưng bộ đề trường dùng quy ước 1 mặt & cộng dồn ra 293."
+  },
+  "17": {
+    "correct": ["C"],
+    "multi": false,
+    "inScope": true,
+    "topic": "Ch4 - Bit Modified (M)",
+    "explanation": "Bit Modified (Dirty bit) đánh dấu trang đã bị sửa đổi hay chưa. Nếu M = 0 khi thay thế trang, HĐH không cần ghi ngược ra đĩa => làm giảm thời gian xử lý khi lỗi trang xảy ra (Đáp án C)."
+  },
+  "18": {
+    "correct": ["C"],
+    "multi": false,
+    "inScope": true,
+    "topic": "Ch5 - Lập lịch đĩa Elevator",
+    "explanation": "Arm 'hướng đi ra xa' = hướng về cylinder 0 (giảm dần). Thứ tự: 50 -> 47 -> 23 -> 4 (quãng đường 50 - 4 = 46), sau đó đảo chiều tăng lên 76 -> 124 -> 126 -> 171 -> 200 -> 500 (quãng đường 500 - 4 = 496). Tổng = 46 + 496 = 542 (Đáp án C). (Bẫy: nếu đi chiều tăng trước sẽ ra 946)."
+  },
+  "19": {
+    "correct": ["B"],
+    "multi": false,
+    "inScope": true,
+    "topic": "Ch4 - Phân trang",
+    "explanation": "Kích thước 1 trang = 8KB = 2^13 bytes => offset = 13 bits. Số bit đánh số trang ảo = 48 - 13 = 35 bits => Số trang ảo = 2^35 (Đáp án B)."
+  },
+  "20": {
+    "correct": ["D"],
+    "multi": false,
+    "inScope": false,
+    "topic": "Ngoài phạm vi (Ch1 - System Call)",
+    "explanation": "Để chuyển quyền điều khiển từ chế độ user sang chế độ kernel của HĐH khi gọi dịch vụ, tiến trình thực thi một lệnh trap (a trap instruction) (Đáp án D)."
+  },
+  "21": {
+    "correct": ["D"],
+    "multi": false,
+    "inScope": true,
+    "topic": "Ch5 - Lập lịch đĩa SSF",
+    "explanation": "Xuất phát 60 -> gần nhất là 71 (11) -> 76 (5). Tại 76: khoảng cách tới 30 là |76-30| = 46, ngắn hơn tới 124 là |76-124| = 48 => phải quay sang 30 -> 23 -> 4 -> 124 -> 147 -> 200 (Đáp án D)."
+  },
+  "22": {
+    "correct": ["A"],
+    "multi": false,
+    "inScope": true,
+    "topic": "Ch6 - MBR & Khởi động",
+    "explanation": "MBR chứa bảng phân vùng (partition table) ở cuối sector 0; chương trình boot kiểm tra partition nào được đánh dấu active trong partition table (Đáp án A)."
+  },
+  "23": {
+    "correct": ["C"],
+    "multi": false,
+    "inScope": false,
+    "topic": "Ngoài phạm vi (Ch1 - Cấu trúc HĐH)",
+    "explanation": "Mô hình Client-Server RẤT thích hợp cho các hệ phân tán (client và server có thể nằm trên các máy khác nhau giao tiếp qua mạng). Do đó phát biểu C 'không thích hợp' là SAI (Đáp án C)."
+  },
+  "24": {
+    "correct": ["C", "D"],
+    "multi": true,
+    "inScope": true,
+    "topic": "Ch4 - Thay thế trang (Bit R)",
+    "explanation": "Chọn nhiều đáp án: Bit Reference (R) được sử dụng trong thuật toán Second chance (C) và NRU (D) (cùng Aging/Clock). Optimal và FIFO không dùng bit R."
+  },
+  "25": {
+    "correct": ["C"],
+    "multi": false,
+    "inScope": true,
+    "topic": "Ch5 - Thiết bị Character",
+    "explanation": "Thiết bị character truyền/lưu theo luồng ký tự liên tiếp, không đánh địa chỉ (không có thao tác seek/tìm kiếm), và dùng thao tác put/get => Tất cả đều đúng (Đáp án C)."
+  },
+  "26": {
+    "correct": ["C"],
+    "multi": false,
+    "inScope": false,
+    "topic": "Ngoài phạm vi (Đầu Ch2 - PCB)",
+    "explanation": "Bootstrap program nằm trong ROM/BIOS để khởi động máy tính, không nằm trong Process Control Block (PCB) của tiến trình (Đáp án C)."
+  },
+  "27": {
+    "correct": ["B"],
+    "multi": false,
+    "inScope": true,
+    "topic": "Ch6 - Cấu trúc đĩa",
+    "explanation": "Sector 0 của đĩa cứng là Master Boot Record (MBR), dùng để khởi động máy tính (Đáp án B)."
+  },
+  "28": {
+    "correct": ["A"],
+    "multi": false,
+    "inScope": true,
+    "topic": "Ch4 - Phân đoạn bộ nhớ",
+    "explanation": "Data segment chứa các biến, chuỗi, mảng và dữ liệu của chương trình (Đáp án A). Nó có thể đọc/ghi, có thể tăng kích thước và có thể swap ra đĩa."
+  },
+  "29": {
+    "correct": ["A", "C"],
+    "multi": true,
+    "inScope": false,
+    "topic": "Ngoài phạm vi (Đầu Ch2 - Thread)",
+    "explanation": "Chọn nhiều đáp án: Lập lịch local (user-level threads) với quantum 50ms và mỗi burst 10ms => mỗi tiến trình chạy liên tiếp 5 burst rồi mới chuyển tiến trình khác: bắt đầu bằng A ra A1,A2,A3,A4,A1,B1,B2,B3,B1,B2... (A); bắt đầu bằng B ra B1,B2,B3,B1,B2,A1,A2,A3,A4,A1... (C)."
+  },
+  "30": {
+    "correct": ["A", "B", "C", "D"],
+    "multi": false,
+    "inScope": true,
+    "topic": "Ch4 - Second Chance [LỖI ĐỀ GỐC]",
+    "explanation": "[CẢNH BÁO LỖI ĐỀ GỐC MS FORMS] Giảng viên dán nhầm 4 đáp án của câu Bitmap vào câu Second Chance. Cách giải đúng cho đề bài: Hàng đợi ABCDEFGH có bit R = 11011011. Duyệt từ đầu: A (R=1 -> đặt 0, đẩy xuống cuối), B (R=1 -> đặt 0, đẩy xuống cuối), C (R=0) => Trang C bị thay thế!"
+  }
+}
